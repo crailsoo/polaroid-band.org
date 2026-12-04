@@ -2984,6 +2984,36 @@ body .social-link.reveal:not(.visible){pointer-events:none}
  }
 }
 
+
+/* EPK — same print typography, measure and rhythm as the main page. */
+#epk{scroll-margin-top:65px}
+#epk [hidden]{display:none!important}
+#epk .epk-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1);margin:0 0 24px}
+#epk .epk-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:32px}
+#epk .epk-intro p{margin:0;line-height:1.55;letter-spacing:-.015em;filter:url(#preview-print-wear)}
+#epk .epk-facts{margin:0;display:grid;gap:5px;font-size:inherit}
+#epk .epk-facts div{display:grid;grid-template-columns:9ch 1fr;gap:10px}
+#epk .epk-facts dt{color:var(--muted)}
+#epk .epk-facts dd{margin:0}
+#epk .epk-groups{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:30px}
+#epk .epk-group{min-width:0}
+#epk .epk-group h3{margin:0 0 10px;color:var(--muted);font-family:var(--heading-print)!important;font-size:12px!important;font-weight:500!important;letter-spacing:0;line-height:1.4;text-transform:uppercase}
+#epk .epk-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;min-width:0;line-height:1.4;letter-spacing:-.015em}
+#epk .epk-row>a,#epk a.epk-row{text-decoration:none;color:var(--ink)}
+#epk .epk-row a:hover,#epk a.epk-row:hover{text-decoration:underline;text-underline-offset:3px}
+#epk .epk-row small{color:var(--muted);white-space:nowrap;font-size:inherit}
+#epk .epk-row span{min-width:0}
+#epk .epk-audio{width:100%;height:34px;margin:0 0 8px;display:block}
+#epk .epk-booking{margin-top:30px;display:inline-block;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+#epk .epk-video{width:100%;display:block;margin:26px 0 0}
+#epk .epk-bio-de{margin-top:10px}
+#epk details summary{cursor:pointer;list-style:none;color:var(--muted);padding:4px 0}
+#epk details summary::-webkit-details-marker{display:none}
+#epk details summary::after{content:" +"}
+#epk details[open] summary::after{content:" −"}
+#epk a:focus-visible,#epk summary:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){#epk .epk-photo{margin-bottom:20px}#epk .epk-intro{grid-template-columns:1fr;gap:16px;margin-bottom:26px}#epk .epk-groups{grid-template-columns:1fr;gap:24px}#epk .epk-row{padding:6px 0}#epk .epk-booking{margin-top:24px}}
+
 </style>
 <!-- Syne Mono license:
 Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
@@ -3176,7 +3206,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a href="#live">LIVE</a>
       <a href="#gallery">GALLERY</a>
       <a href="#socials">SOCIALS</a>
-      <a href="/epk">EPK</a>
+      <a href="#epk">EPK</a>
       <a href="#contact">CONTACT</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -3192,7 +3222,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a href="#live"><small>02</small><span>LIVE</span></a>
     <a href="#gallery"><small>03</small><span>GALLERY</span></a>
     <a href="#socials"><small>04</small><span>SOCIALS</span></a>
-    <a href="/epk"><small>05</small><span>EPK</span></a>
+    <a href="#epk"><small>05</small><span>EPK</span></a>
     <a href="#contact"><small>06</small><span>CONTACT</span></a>
   </nav>
   <div class="mobile-menu-footer">POLARØID</div>
@@ -3210,7 +3240,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="actions reveal up reveal-delay-4">
         <a class="btn primary" href="#music">LISTEN NOW</a>
         <a class="btn" href="#live">UPCOMING SHOWS</a>
-        <a class="btn epk-hero" href="/epk">EPK / PRESS ↗</a>
+        <a class="btn epk-hero" href="#epk">EPK / PRESS ↓</a>
       </div>
     </div>
     <div class="scroll-note">SCROLL TO ENTER ↓</div>
@@ -3418,6 +3448,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span>SPOTIFY</span><small>OPEN ↗</small>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section id="epk" aria-labelledby="epk-title">
+    <div class="container">
+      <h2 class="section-title" id="epk-title">Electronic Press Kit.</h2>
+      <img class="epk-photo" id="epk-photo" src="/assets/images/gallery-03.webp" width="1600" height="1200" alt="POLARØID live at Skandalös Festival" loading="lazy">
+      <div class="epk-intro">
+        <div><p>Alternative Rock · Grunge · Nu-Metal<br>Five-piece band from Nordfriesland, Germany. Currently working on our first EP.</p><details class="epk-bio-de"><summary>DE / BIO</summary><p>Fünfköpfige Alternative-Band aus Nordfriesland. Aktuell arbeiten wir an unserer ersten EP.</p></details></div>
+        <dl class="epk-facts"><div><dt>LINEUP</dt><dd>5 musicians</dd></div><div><dt>LIVE SET</dt><dd>~60 min</dd></div><div><dt>BASED IN</dt><dd>Nordfriesland, DE</dd></div></dl>
+      </div>
+      <div class="epk-groups">
+        <div class="epk-group"><h3>Music</h3>
+          <a class="epk-row" href="https://open.spotify.com/album/3SLmQufMSxjzizWsha42lw" target="_blank" rel="noopener noreferrer"><span>VICTIM</span><small>SPOTIFY ↗</small></a>
+          <div class="epk-row" hidden data-epk-src="/assets/epk/the-pulse.mp3" data-epk-type="audio"><span>THE PULSE</span><small>PREVIEW</small></div>
+          <audio id="epk-pulse" class="epk-audio" controls preload="none" aria-label="The Pulse" controlslist="nodownload" hidden></audio>
+          <a class="epk-row" id="epk-free-link" href="https://soundcloud.com/polaroid-401262218/free-my-mind" target="_blank" rel="noopener noreferrer"><span>FREE MY MIND</span><small>SOUNDCLOUD ↗</small></a>
+          <div class="epk-row" hidden data-epk-src="/assets/epk/free-my-mind.mp3" data-epk-type="audio"><span>FREE MY MIND</span><small>DEMO</small></div>
+          <audio id="epk-free" class="epk-audio" controls preload="none" aria-label="Free My Mind" controlslist="nodownload" hidden></audio>
+        </div>
+        <div class="epk-group"><h3>Selected shows</h3>
+          <div class="epk-row"><span>HANG &amp; KLANG FESTIVAL</span><small>2027</small></div>
+          <div class="epk-row"><span>SKANDALÖS FESTIVAL</span><small>2026</small></div>
+          <div class="epk-row"><span>STADTHALLE NIEBÜLL</span><small>2026</small></div>
+          <a class="epk-row" href="#live"><span>ALL SHOWS</span><small>↑</small></a>
+        </div>
+        <div class="epk-group"><h3>Press</h3>
+          <a class="epk-row" href="/assets/images/gallery-03.webp" download="POLAROID-live.webp"><span>LIVE PHOTO</span><small>↓</small></a>
+          <a class="epk-row" href="/assets/images/gallery-04.webp" download="POLAROID-stage.webp"><span>STAGE PHOTO</span><small>↓</small></a>
+          <a class="epk-row" id="epk-logo-download" hidden download="POLAROID-logo.svg"><span>LOGO</span><small>SVG ↓</small></a>
+          <a class="epk-row" href="/assets/epk/press-photos.zip" download hidden data-epk-src="/assets/epk/press-photos.zip" data-epk-type="zip"><span>PRESS PHOTOS &amp; LOGO</span><small>ZIP ↓</small></a>
+        </div>
+        <div class="epk-group"><h3>Technical</h3>
+          <div class="epk-row"><span>OWN IN-EAR RACK</span></div>
+          <div class="epk-row"><span>14 INPUTS + 2 SPARE</span></div>
+          <a class="epk-row" id="epk-rider-request" href="mailto:polaroidband7@gmail.com?subject=Technical%20rider%20request"><span>TECHNICAL RIDER</span><small>REQUEST ↗</small></a>
+          <a class="epk-row" href="/assets/epk/technical-rider.pdf" download hidden data-epk-src="/assets/epk/technical-rider.pdf" data-epk-type="pdf"><span>TECHNICAL RIDER</span><small>PDF ↓</small></a>
+          <a class="epk-row" href="/assets/epk/stageplot-patch.pdf" download hidden data-epk-src="/assets/epk/stageplot-patch.pdf" data-epk-type="pdf"><span>STAGE PLOT / PATCH</span><small>PDF ↓</small></a>
+        </div>
+      </div>
+      <video class="epk-video" controls playsinline preload="none" aria-label="POLARØID live session" hidden data-epk-src="/assets/epk/live.mp4" data-epk-type="video"></video>
+      <a class="epk-booking" href="#contact">BOOKING / CONTACT ↓</a>
     </div>
   </section>
 </main>
@@ -3832,5 +3904,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     window.setInterval(refresh, 60000);
   })();
 </script>
+
+<script>
+(() => {
+  const section = document.getElementById('epk');
+  const logo = document.querySelector('.hero .logo-vector-crisp');
+  const download = document.getElementById('epk-logo-download');
+  if (logo && download) {
+    const svg = logo.cloneNode(true);
+    svg.removeAttribute('class');
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    svg.setAttribute('color','#000');
+    download.href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+    download.hidden = false;
+  }
+  async function available(path,type) {
+    try {
+      const r = await fetch(path,{method:'HEAD',cache:'no-cache'});
+      const mime = (r.headers.get('content-type')||'').toLowerCase();
+      return r.ok && !mime.includes('text/html') && (mime.includes(type) || mime.includes('octet-stream'));
+    } catch { return false; }
+  }
+  let loaded = false;
+  async function loadMedia() {
+    if (loaded) return;
+    loaded = true;
+    await Promise.all([...section.querySelectorAll('[data-epk-src]')].map(async el => {
+      const path=el.dataset.epkSrc, type=el.dataset.epkType;
+      if (!await available(path,type)) return;
+      if (type==='audio') {
+        const player=document.getElementById(path.includes('the-pulse')?'epk-pulse':'epk-free');
+        player.src=path; player.hidden=false;
+        if(player.id==='epk-free')document.getElementById('epk-free-link').hidden=true;
+      }
+      if(type==='video')el.src=path;
+      if(path.endsWith('/technical-rider.pdf'))document.getElementById('epk-rider-request').hidden=true;
+      el.hidden=false;
+    }));
+  }
+  const players=[...section.querySelectorAll('audio,video')];
+  players.forEach(p=>p.addEventListener('play',()=>players.forEach(other=>{if(other!==p)other.pause();})));
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();loadMedia();}},{rootMargin:'350px'});
+    observer.observe(section);
+  }else loadMedia();
+})();
+</script>
+
 </body>
 </html>
