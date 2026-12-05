@@ -28,17 +28,2969 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"POLARØID","url":"https://polaroid-band.org/","image":"https://polaroid-band.org/assets/images/D198A94B-F253-4D33-A3A6-31EF02BB9DEC.png","genre":["Alternative Rock","Grunge","Nu-Metal"],"description":"Alternative band from Nordfriesland, Germany.","sameAs":["https://www.instagram.com/polaroid_band_nf/","https://www.tiktok.com/@polarid41","https://open.spotify.com/artist/7q5Am0RmC5OmvCEUeTq8J2"]}</script>
 
-<link rel="stylesheet" href="/assets/styles/site-base-v1.css"><style>
-/* Small site-specific overrides; shared design rules live in site-base. */
-html{scroll-padding-top:72px}
-body:not(.epk-page) .reveal{will-change:auto}
-body:not(.epk-page) .reveal.visible{will-change:auto}
-body:not(.epk-page) .reveal:focus-within{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-#contact .contact-row a,.contact-note p{overflow-wrap:anywhere}
-@media(max-width:760px){html{scroll-padding-top:62px}body:not(.epk-page) main>section:not(.hero),body:not(.epk-page) #contact{padding-top:40px!important;padding-bottom:40px!important}.gallery-toggle,.menu-toggle{min-height:44px}.lightbox-close,.lightbox-arrow{min-width:44px;min-height:44px}}
-@media(max-width:350px){.hero .actions{max-width:100%}.release-text,.contact-note{overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+<style>
+
+/* POLAROID_CUSTOM_FONT_START */
+@font-face {
+  font-family: "Polaroid Clear";
+  src: url(/assets/epk/fonts/polaroid-clear.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+/* POLAROID_CUSTOM_FONT_END */
+
+  :root {
+    --bg: #09060e;
+    --ink: #ecece7;
+    --muted: #8e9496;
+    --acid: #c8ff00;
+    --ice: #91b6c8;
+    --red: #ff4d3d;
+    --violet: #8f6cff;
+    --panel: #111214;
+    --line: rgba(236,236,231,.14);
+    --display: "Polaroid Clear";
+    --mono: "Polaroid Clear";
+    --sans: "Polaroid Clear";
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family:"Tour Print",monospace !important;
+    overflow-x: hidden;
+  }
+
+
+  body { letter-spacing: .018em; }
+  p, .hero-copy, .release-text { letter-spacing: .035em; line-height: 1.85; }
+  .nav-links a, .btn, .section-label, .track-name, .track-status, .ticket {
+    letter-spacing: .16em;
+  }
+
+  /* Analog grain + scanning lines */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: .09;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px),
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.18) 0 1px, transparent 1.5px 5px);
+    background-size: auto, 7px 7px;
+    mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: "POLARØID // SIGNAL_01 // NOISE_IS_A_LANGUAGE";
+    position: fixed;
+    right: -70px;
+    top: 50%;
+    transform: rotate(90deg);
+    z-index: 5;
+    color: rgba(236,236,231,.22);
+    font: 700 .55rem var(--mono);
+    letter-spacing: .16em;
+    pointer-events: none;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1320px, calc(100% - 42px)); margin: 0 auto; }
+
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: .25s ease;
+  }
+  .nav.scrolled {
+    background: rgba(7,7,8,.9);
+    backdrop-filter: blur(14px);
+    border-color: var(--line);
+  }
+  .nav-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    position: relative;
+    font: 900 .78rem var(--mono);
+    letter-spacing: .22em;
+  }
+  .brand::before {
+    content: "●";
+    color: var(--acid);
+    margin-right: 8px;
+    font-size: .6rem;
+  }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a {
+    font: 700 .66rem var(--mono);
+    letter-spacing: .13em;
+    color: var(--muted);
+    transition: .2s ease;
+  }
+  .nav-links a:hover { color: var(--acid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 105px 0 65px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 18% 72%, rgba(143,108,255,.09), transparent 28%),
+      linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.045) 50%, transparent 50.2%),
+      repeating-linear-gradient(90deg, transparent 0 11.1%, rgba(255,255,255,.025) 11.2% 11.3%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 72vw;
+    height: 72vw;
+    max-width: 900px;
+    max-height: 900px;
+    border: 1px solid rgba(143,108,255,.22);
+    border-radius: 50%;
+    z-index: -1;
+    animation: orbit 18s linear infinite;
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.08); }
+    to { transform: rotate(360deg) scale(1); }
+  }
+
+  .hero-grid {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero-tag {
+    font: 700 .65rem var(--mono);
+    letter-spacing: .19em;
+    color: var(--acid);
+    border: 1px solid rgba(200,255,0,.35);
+    padding: 8px 12px;
+    transform: rotate(-2deg);
+  }
+
+  .logo-wrap {
+    width: min(850px, 90vw);
+    padding: clamp(16px, 4vw, 44px);
+    position: relative;
+    filter: drop-shadow(12px 0 0 rgba(145,182,200,.11)) drop-shadow(-10px 0 0 rgba(255,77,61,.06)) drop-shadow(0 8px 0 rgba(143,108,255,.07));
+  }
+  .logo-wrap::after {
+    content: "001";
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    font: 900 clamp(3rem, 10vw, 8rem) var(--display);
+    color: rgba(236,236,231,.035);
+    z-index: -1;
+  }
+  .logo {
+    width: 100%;
+    display: block;
+    mix-blend-mode: screen;
+    filter: invert(1) grayscale(1) contrast(1.45);
+    animation: logoJitter 7s steps(1,end) infinite;
+  }
+  @keyframes logoJitter {
+    0%, 92%, 100% { transform: translate(0,0); }
+    93% { transform: translate(5px,-2px) skewX(-2deg); }
+    94% { transform: translate(-4px,1px) skewX(2deg); }
+    95% { transform: translate(0,0); }
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--ice);
+    font: 700 .68rem var(--mono);
+    letter-spacing: .21em;
+  }
+  h1 {
+    margin: 0;
+    max-width: 1000px;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(4.2rem, 12vw, 10rem);
+    line-height: .88;
+    letter-spacing: .015em;
+    text-transform: uppercase;
+    transform: skewY(-2deg);
+    text-shadow: 4px 0 0 rgba(200,255,0,.25), -3px 0 0 rgba(255,77,61,.16), 0 3px 0 rgba(143,108,255,.12);
+  }
+  .hero-copy {
+    margin: 6px 0 0;
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: .95rem;
+  }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .btn {
+    min-width: 165px;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    font: 900 .68rem var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: .2s ease;
+  }
+  .btn:hover { transform: translate(-4px,-4px); box-shadow: 5px 5px 0 var(--ice); }
+  .btn.primary {
+    background: var(--acid);
+    color: #050505;
+    border-color: var(--acid);
+  }
+  .scroll-note {
+    position: absolute;
+    bottom: 24px;
+    font: 700 .58rem var(--mono);
+    letter-spacing: .2em;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section { padding: 130px 0; position: relative; }
+  section:not(.hero) { border-top: 1px solid var(--line); }
+  .section-label {
+    color: var(--acid);
+    font: 700 .62rem var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: "";
+    width: 70px;
+    height: 1px;
+    background: currentColor;
+    opacity: .5;
+  }
+  .section-title {
+    margin: 0 0 48px;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(3.8rem, 9vw, 7.5rem);
+    line-height: .92;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    transform: skewY(-2deg);
+  }
+
+  /* MUSIC */
+  .music-grid {
+    display: grid;
+    grid-template-columns: minmax(280px,.8fr) minmax(0,1.2fr);
+    gap: 55px;
+    align-items: center;
+  }
+  .cover {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 68% 28%, var(--acid) 0 1px, transparent 2px),
+      linear-gradient(135deg, rgba(255,77,61,.32), transparent 35%),
+      linear-gradient(45deg, #17191a 0 44%, #0b0c0d 44% 56%, #151718 56%);
+  }
+  .cover::before {
+    content: "POLARØID";
+    font: 900 clamp(3rem, 9vw, 7rem) var(--display);
+    letter-spacing: -.06em;
+    opacity: .9;
+    position: absolute;
+    left: 9%;
+    bottom: 14%;
+    transform: rotate(-8deg);
+    text-shadow: 6px 0 0 rgba(145,182,200,.35);
+  }
+  .cover::after {
+    content: "FREE MY MIND / 001";
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    writing-mode: vertical-rl;
+    font: 700 .56rem var(--mono);
+    letter-spacing: .14em;
+    color: var(--acid);
+  }
+  .release-meta { color: var(--acid); font: 700 .68rem var(--mono); letter-spacing: .17em; }
+  .release-title {
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(3.2rem, 7vw, 6.4rem);
+    line-height: .92;
+    margin: 15px 0 22px;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+  }
+  .release-text { color: var(--muted); line-height: 1.8; max-width: 650px; }
+
+  .player {
+    margin-top: 34px;
+    border: 1px solid var(--line);
+    background: #0b0c0d;
+    padding: 16px;
+    max-width: 660px;
+    position: relative;
+    box-shadow: 9px 9px 0 rgba(145,182,200,.08), -5px 5px 0 rgba(143,108,255,.06);
+  }
+  .player::before {
+    content: "AUDIO UNIT // PØ-01";
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    color: var(--muted);
+    font: 700 .52rem var(--mono);
+    letter-spacing: .12em;
+  }
+  .player-top { display: flex; align-items: center; gap: 14px; padding-top: 12px; }
+  .play-btn {
+    width: 58px; height: 58px; flex: 0 0 58px;
+    border: 0; background: var(--acid); color: #070708;
+    cursor: pointer; font-size: 1.1rem; font-weight: 900;
+    transition: .2s ease;
+  }
+  .play-btn:hover { transform: rotate(-5deg) scale(1.04); box-shadow: 4px 4px 0 var(--red); }
+  .track-info { min-width: 0; flex: 1; }
+  .track-name {
+    font: 900 .78rem var(--mono);
+    letter-spacing: .09em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .track-status { margin-top: 6px; color: var(--muted); font: 700 .57rem var(--mono); letter-spacing: .12em; }
+  .time { font: 700 .62rem var(--mono); color: var(--muted); min-width: 86px; text-align: right; }
+  .progress-wrap { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+  .progress, .volume { appearance: none; height: 3px; background: var(--line); outline: none; cursor: pointer; }
+  .progress { width: 100%; }
+  .volume { width: 70px; }
+  .progress::-webkit-slider-thumb, .volume::-webkit-slider-thumb {
+    appearance: none; width: 12px; height: 12px; border-radius: 0; background: var(--acid);
+  }
+  .player-note { margin: 14px 0 0; color: var(--muted); font: 700 .55rem var(--mono); line-height: 1.5; letter-spacing: .06em; }
+  .streaming { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .streaming span {
+    font: 700 .58rem var(--mono); letter-spacing: .12em;
+    color: var(--muted); border: 1px solid var(--line); padding: 8px 10px;
+  }
+
+  /* LIVE */
+  .shows { border-top: 2px solid var(--ink); }
+  .show {
+    display: grid;
+    grid-template-columns: 110px 120px 1fr 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+    transition: .2s ease;
+  }
+  .show:hover { padding-left: 12px; background: rgba(255,255,255,.02); }
+  .show-date { font: 900 1rem var(--display); letter-spacing: .04em; }
+  .show-city { font-weight: 900; text-transform: uppercase; }
+  .show-venue { color: var(--muted); }
+  .ticket { font: 700 .63rem var(--mono); letter-spacing: .12em; color: var(--acid); }
+  .empty {
+    padding: 40px 0 0;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    line-height: .98;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* GALLERY */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+  }
+  .shot {
+    min-height: 260px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(145,182,200,.18), transparent 38%),
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,.025) 19px 20px),
+      #111214;
+    transition: .25s ease;
+  }
+  .shot::before {
+    content: "X";
+    position: absolute;
+    right: 12%;
+    top: 8%;
+    font: 900 8rem var(--display);
+    color: rgba(236,236,231,.04);
+    transform: rotate(15deg);
+  }
+  .shot::after {
+    content: "LIVE / STUDIO / NOISE ARCHIVE";
+    position: absolute;
+    left: 15px; bottom: 14px;
+    font: 700 .52rem var(--mono);
+    letter-spacing: .14em;
+    color: rgba(236,236,231,.55);
+  }
+  .shot:hover { transform: translate(-5px,-5px); border-color: var(--acid); box-shadow: 8px 8px 0 rgba(200,255,0,.14); }
+  .s1 { grid-column: span 7; min-height: 470px; }
+  .s2 { grid-column: span 5; }
+  .s3 { grid-column: span 4; }
+  .s4 { grid-column: span 8; }
+
+  /* SOCIALS */
+  .socials { min-height: 80vh; display: grid; align-content: center; }
+  .social-links { display: grid; border-top: 2px solid var(--ink); }
+  .social-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: .92;
+    letter-spacing: .01em;
+    transition: .25s ease;
+  }
+  .social-link:hover {
+    padding-left: 20px;
+    color: var(--acid);
+    text-shadow: 5px 0 0 rgba(255,77,61,.25);
+  }
+  .social-link small { font: 700 .6rem var(--mono); letter-spacing: .16em; color: var(--muted); }
+
+  /* SCROLL REVEALS */
+  .reveal {
+    opacity: 0;
+    filter: blur(10px);
+    transition:
+      opacity .75s ease,
+      transform .8s cubic-bezier(.16,1,.3,1),
+      filter .75s ease;
+    will-change: opacity, transform, filter;
+  }
+  .reveal.up { transform: translateY(55px); }
+  .reveal.left { transform: translateX(-70px); }
+  .reveal.right { transform: translateX(70px); }
+  .reveal.scale { transform: scale(.88) rotate(-1deg); }
+  .reveal.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(0,0) scale(1) rotate(0);
+  }
+  .reveal-delay-1 { transition-delay: .10s; }
+  .reveal-delay-2 { transition-delay: .20s; }
+  .reveal-delay-3 { transition-delay: .32s; }
+  .reveal-delay-4 { transition-delay: .44s; }
+
+  .shot.visible {
+    animation: galleryPop .8s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes galleryPop {
+    0% { opacity: 0; transform: translateY(45px) scale(.92) rotate(-1deg); }
+    70% { transform: translateY(-4px) scale(1.01) rotate(.2deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+
+  .section-title.reveal.visible {
+    text-shadow: 3px 0 0 rgba(200,255,0,.16), -2px 0 0 rgba(255,77,61,.10);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; filter: none; transform: none; }
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 38px;
+    color: var(--muted);
+    font: 700 .58rem var(--mono);
+    letter-spacing: .08em;
+  }
+  .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    body::after { display: none; }
+    .container { width: min(100% - 28px, 1320px); }
+    .nav-inner { min-height: 60px; }
+    .nav-links { gap: 11px; }
+    .nav-links a:nth-child(3) { display: none; }
+    .music-grid { grid-template-columns: 1fr; gap: 35px; }
+    .show { grid-template-columns: 78px 72px 1fr auto; }
+    .show-venue { display: none; }
+    .s1, .s2, .s3, .s4 { grid-column: span 12; min-height: 300px; }
+    section { padding: 90px 0; }
+    .social-link { font-size: clamp(3rem, 16vw, 6rem); }
+    .volume { width: 52px; }
+  }
+
+  /* =========================================================
+     POLARØID ARCHIVE
+     Custom alphabet traced from the approved Polarøid specimen.
+     No standard/system font is used for visible website text.
+     ========================================================= */
+  :root {
+    --display: "Polaroid Clear";
+    --mono: "Polaroid Clear";
+    --sans: "Polaroid Clear";
+  }
+
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after,
+  button,
+  input,
+  select,
+  textarea {
+    font-family:"Tour Print",monospace !important;
+    font-synthesis: none !important;
+    font-weight: 400 !important;
+  }
+
+  body {
+    letter-spacing: .045em;
+  }
+
+  p,
+  .hero-copy,
+  .release-text {
+    letter-spacing: .055em;
+    line-height: 1.95;
+  }
+
+  h1,
+  .section-title,
+  .release-title,
+  .empty,
+  .social-link {
+    letter-spacing: .035em !important;
+    line-height: 1.04 !important;
+  }
+
+  .nav-links a,
+  .btn,
+  .section-label,
+  .track-name,
+  .track-status,
+  .ticket,
+  .player-note,
+  footer {
+    letter-spacing: .12em;
+  }
+
+
+  /* Secondary accent: ultraviolet */
+  #music .section-label,
+  #gallery .section-label {
+    text-shadow: 0 0 18px rgba(143,108,255,.22);
+  }
+
+  .gallery .shot:nth-child(even):hover {
+    border-color: var(--violet);
+    box-shadow: 8px 8px 0 rgba(143,108,255,.16);
+  }
+
+  .social-link:nth-child(2):hover {
+    color: var(--violet);
+    text-shadow: 5px 0 0 rgba(200,255,0,.16);
+  }
+
+  .player::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--violet), transparent);
+    opacity: .65;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    box-shadow: 4px 4px 0 rgba(143,108,255,.08);
+  }
+
+
+  /* =========================================================
+     BACKGROUND ATMOSPHERE — CSS ONLY, no image assets
+     ========================================================= */
+
+  body {
+    background:
+      radial-gradient(circle at 14% 18%, rgba(143,108,255,.10), transparent 24%),
+      radial-gradient(circle at 84% 24%, rgba(145,182,200,.08), transparent 22%),
+      radial-gradient(circle at 72% 78%, rgba(200,255,0,.045), transparent 24%),
+      linear-gradient(180deg, #070708 0%, #09090b 48%, #060607 100%);
+  }
+
+  header,
+  main,
+  footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Huge ghost typography in the far background */
+  .bg-word {
+    position: absolute;
+    left: -4vw;
+    top: 36vh;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(9rem, 22vw, 22rem);
+    line-height: .8;
+    letter-spacing: .03em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(236,236,231,.035);
+    text-stroke: 1px rgba(236,236,231,.035);
+    transform: rotate(-7deg);
+    white-space: nowrap;
+    opacity: .8;
+  }
+
+  /* Soft moving light fields */
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(14px);
+    opacity: .22;
+    animation: driftField 18s ease-in-out infinite alternate;
+  }
+
+  .ambient-orb.violet {
+    width: 34vw;
+    height: 34vw;
+    left: -12vw;
+    top: 9vh;
+    background: radial-gradient(circle, rgba(143,108,255,.38) 0%, rgba(143,108,255,.06) 48%, transparent 72%);
+  }
+
+  .ambient-orb.ice {
+    width: 30vw;
+    height: 30vw;
+    right: -10vw;
+    top: 38vh;
+    background: radial-gradient(circle, rgba(145,182,200,.28) 0%, rgba(145,182,200,.04) 52%, transparent 74%);
+    animation-delay: -7s;
+  }
+
+  .ambient-orb.acid {
+    width: 23vw;
+    height: 23vw;
+    left: 42vw;
+    bottom: -10vw;
+    background: radial-gradient(circle, rgba(200,255,0,.14) 0%, rgba(200,255,0,.025) 48%, transparent 74%);
+    animation-delay: -12s;
+  }
+
+  @keyframes driftField {
+    0%   { transform: translate3d(0,0,0) scale(1); }
+    50%  { transform: translate3d(3vw,-2vh,0) scale(1.08); }
+    100% { transform: translate3d(-2vw,3vh,0) scale(.96); }
+  }
+
+  /* Technical rings */
+  .signal-ring {
+    position: absolute;
+    border: 1px solid rgba(236,236,231,.055);
+    border-radius: 50%;
+  }
+
+  .signal-ring.r1 {
+    width: 42vw;
+    height: 42vw;
+    right: 8vw;
+    top: 10vh;
+    border-color: rgba(143,108,255,.09);
+    animation: slowSpin 28s linear infinite;
+  }
+
+  .signal-ring.r1::before,
+  .signal-ring.r2::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border: 1px dashed rgba(236,236,231,.045);
+    border-radius: inherit;
+  }
+
+  .signal-ring.r2 {
+    width: 26vw;
+    height: 26vw;
+    left: 7vw;
+    bottom: 8vh;
+    border-color: rgba(200,255,0,.07);
+    animation: slowSpin 22s linear infinite reverse;
+  }
+
+  @keyframes slowSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Fine diagonal transmission lines */
+  .signal-lines {
+    position: absolute;
+    inset: 0;
+    opacity: .20;
+    background:
+      linear-gradient(115deg, transparent 0 18%, rgba(143,108,255,.12) 18.08% 18.16%, transparent 18.24% 100%),
+      linear-gradient(115deg, transparent 0 54%, rgba(145,182,200,.10) 54.08% 54.15%, transparent 54.23% 100%),
+      linear-gradient(115deg, transparent 0 81%, rgba(200,255,0,.07) 81.06% 81.12%, transparent 81.18% 100%);
+  }
+
+  /* Little signal crosses / sparks */
+  .spark {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    opacity: .38;
+    animation: sparkPulse 4.5s ease-in-out infinite;
+  }
+
+  .spark::before,
+  .spark::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .spark::before {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+  }
+
+  .spark::after {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+  }
+
+  .spark.s1 { left: 10%; top: 28%; color: var(--violet); }
+  .spark.s2 { right: 12%; top: 64%; color: var(--acid); animation-delay: -1.7s; }
+  .spark.s3 { left: 56%; top: 14%; color: var(--ice); animation-delay: -2.8s; }
+
+  @keyframes sparkPulse {
+    0%,100% { transform: scale(.75) rotate(0deg); opacity: .18; }
+    50% { transform: scale(1.18) rotate(45deg); opacity: .58; }
+  }
+
+  /* Section-specific background drawings */
+  #music,
+  #live,
+  #gallery,
+  #socials {
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  #music::before {
+    content: "";
+    position: absolute;
+    width: 58vw;
+    height: 58vw;
+    right: -30vw;
+    top: -18vw;
+    border: 1px solid rgba(143,108,255,.08);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 70px rgba(143,108,255,.018),
+      0 0 0 140px rgba(145,182,200,.012);
+    z-index: -1;
+  }
+
+  #live::before {
+    content: "/////  LIVE SIGNAL  /////";
+    position: absolute;
+    right: -1.5rem;
+    top: 8rem;
+    writing-mode: vertical-rl;
+    color: rgba(200,255,0,.055);
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    letter-spacing: .09em;
+    z-index: -1;
+  }
+
+  #gallery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .28;
+    background:
+      linear-gradient(rgba(236,236,231,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(236,236,231,.025) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+
+  #socials::before {
+    content: "FOLLOW / SIGNAL / CONNECT";
+    position: absolute;
+    left: 3vw;
+    bottom: 5vh;
+    z-index: -1;
+    font-size: clamp(4rem, 12vw, 11rem);
+    line-height: .82;
+    letter-spacing: .05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(143,108,255,.055);
+    transform: rotate(-4deg);
+  }
+
+  /* Give content blocks a little depth without turning them into cards */
+  .player,
+  .cover,
+  .shot,
+  .show {
+    backdrop-filter: blur(2px);
+  }
+
+  .player,
+  .cover {
+    background-color: rgba(10,10,12,.78);
+  }
+
+  @media (max-width: 760px) {
+    .bg-word {
+      top: 42vh;
+      left: -22vw;
+      font-size: 42vw;
+    }
+
+    .signal-ring.r1 {
+      width: 85vw;
+      height: 85vw;
+      right: -42vw;
+    }
+
+    .signal-ring.r2 {
+      width: 65vw;
+      height: 65vw;
+      left: -36vw;
+    }
+
+    .ambient-orb.violet,
+    .ambient-orb.ice {
+      width: 70vw;
+      height: 70vw;
+    }
+
+    #live::before {
+      opacity: .6;
+      right: -2.2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-orb,
+    .signal-ring,
+    .spark {
+      animation: none !important;
+    }
+  }
+
+  /* =========================================================
+     CRISP POLARØID VECTOR LOGO
+     High-fidelity trace of the original logo with no blur on the lettering.
+     ========================================================= */
+  .hero .logo-wrap {
+    isolation: isolate !important;
+    background: transparent !important;
+    overflow: visible;
+  }
+
+  .hero .logo-vector-crisp {
+    width: 100%;
+    height: auto;
+    display: block;
+    color: var(--ink);
+    overflow: visible;
+    shape-rendering: geometricPrecision;
+    filter: none !important;
+    animation: logoJitter 7s steps(1,end) infinite;
+  }
+
+  /* Glow stays BEHIND the logo, so the actual edges remain razor sharp. */
+  .hero .logo-wrap::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 7%;
+    right: 7%;
+    top: 18%;
+    bottom: 12%;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(236,236,231,.026) 0%,
+        rgba(143,108,255,.035) 34%,
+        rgba(145,182,200,.022) 52%,
+        transparent 76%
+      );
+    filter: blur(28px);
+    pointer-events: none;
+  }
+
+
+  /* SoundCloud release player */
+  .soundcloud-player {
+    padding: 14px !important;
+    overflow: hidden;
+  }
+
+  .soundcloud-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 4px 2px 13px;
+    color: var(--muted);
+    font-size: .58rem;
+    letter-spacing: .12em;
+  }
+
+  .soundcloud-head a {
+    color: var(--acid);
+    white-space: nowrap;
+    transition: .2s ease;
+  }
+
+  .soundcloud-head a:hover {
+    color: var(--violet);
+    transform: translateX(3px);
+  }
+
+  .soundcloud-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #0b0c0d;
+  }
+
+  .streaming a {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400 !important;
+    font-size: .58rem;
+    letter-spacing: .12em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    transition: .2s ease;
+  }
+
+  .streaming a:hover {
+    color: var(--acid);
+    border-color: var(--acid);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .soundcloud-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 7px;
+    }
+  }
+
+
+  .soundcloud-gate {
+    min-height: 166px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 15% 25%, rgba(143,108,255,.12), transparent 34%),
+      linear-gradient(135deg, rgba(255,255,255,.025), rgba(255,255,255,.008));
+  }
+
+  .soundcloud-gate-copy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .soundcloud-gate-copy strong {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .soundcloud-gate-copy span {
+    color: var(--muted);
+    font-size: .66rem;
+    letter-spacing: .08em;
+  }
+
+  .soundcloud-load-btn {
+    border: 1px solid var(--acid);
+    background: var(--acid);
+    color: #070708;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: .62rem;
+    letter-spacing: .12em;
+    transition: .2s ease;
+    white-space: nowrap;
+  }
+
+  .soundcloud-load-btn:hover {
+    transform: translate(-3px,-3px);
+    box-shadow: 4px 4px 0 var(--violet);
+  }
+
+  .soundcloud-gate.loaded {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .soundcloud-gate {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+
+  /* FREE MY MIND cover — only inside the existing latest-release cover slot */
+  #music .cover.cover-art {
+    padding: 0;
+    background: transparent !important;
+    overflow: hidden;
+  }
+
+  #music .cover.cover-art::before,
+  #music .cover.cover-art::after {
+    content: none !important;
+  }
+
+  #music .release-cover-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+
+  .show-status {
+    font-size: .58rem;
+    letter-spacing: .12em;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    width: max-content;
+    text-transform: uppercase;
+  }
+
+  .show-status.upcoming {
+    color: var(--acid);
+    border-color: rgba(200,255,0,.34);
+  }
+
+  .show-status.played {
+    color: var(--violet);
+    border-color: rgba(143,108,255,.34);
+    opacity: .85;
+  }
+
+  .show.played-show {
+    opacity: .72;
+  }
+
+  .show.played-show:hover {
+    opacity: 1;
+  }
+
+  .show.played-show .ticket {
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .show-status {
+      font-size: .5rem;
+      padding: 6px;
+    }
+  }
+
+
+  /* Real photo gallery */
+  .photo-gallery {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .photo-card {
+    margin: 0;
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0b0c0d;
+    transition: .28s ease;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: block;
+    object-fit: cover;
+    filter: contrast(1.02) saturate(.98);
+    transition: transform .5s cubic-bezier(.16,1,.3,1), filter .35s ease;
+  }
+
+  .photo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(7,7,8,.78), transparent 35%),
+      linear-gradient(135deg, rgba(143,108,255,.06), transparent 46%);
+    mix-blend-mode: normal;
+  }
+
+  .photo-card figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    pointer-events: none;
+  }
+
+  .photo-card figcaption span {
+    color: var(--acid);
+    font-size: .64rem;
+    letter-spacing: .14em;
+  }
+
+  .photo-card figcaption small {
+    color: rgba(236,236,231,.68);
+    font-size: .50rem;
+    letter-spacing: .10em;
+    text-align: right;
+  }
+
+  .photo-card:hover {
+    transform: translate(-5px,-5px);
+    border-color: var(--violet);
+    box-shadow: 8px 8px 0 rgba(143,108,255,.14);
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.035);
+    filter: contrast(1.06) saturate(1);
+  }
+
+  .photo-1 { grid-column: span 4; min-height: 520px; }
+  .photo-2 { grid-column: span 8; min-height: 520px; }
+  .photo-3 { grid-column: span 7; min-height: 400px; }
+  .photo-4 { grid-column: span 5; min-height: 400px; }
+  .photo-5 { grid-column: span 4; min-height: 470px; }
+  .photo-6 { grid-column: span 4; min-height: 470px; }
+  .photo-7 { grid-column: span 4; min-height: 470px; }
+  .photo-8 { grid-column: span 12; min-height: 440px; }
+
+  /* Give BTS images a slightly rougher archive treatment */
+  .photo-5 img,
+  .photo-6 img,
+  .photo-7 img {
+    filter: contrast(1.02) saturate(.94);
+  }
+
+  @media (max-width: 760px) {
+    .photo-1,
+    .photo-2,
+    .photo-3,
+    .photo-4,
+    .photo-5,
+    .photo-6,
+    .photo-7,
+    .photo-8 {
+      grid-column: span 12;
+      min-height: 420px;
+    }
+
+    .photo-card figcaption {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .photo-card figcaption small {
+      text-align: left;
+    }
+  }
+
+  /* =========================================================
+     POLARØID CLEAR — FINAL TYPOGRAPHY
+     Custom font rebuilt from the band-logo visual language.
+     ========================================================= */
+  :root {
+    --display: "Polaroid Clear";
+    --mono: "Polaroid Clear";
+    --sans: "Polaroid Clear";
+  }
+
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after,
+  button,
+  input,
+  select,
+  textarea {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-synthesis: none !important;
+    font-kerning: normal;
+    text-rendering: geometricPrecision;
+  }
+
+  /* The font has tall pointed terminals: always give it enough vertical room. */
+  body {
+    letter-spacing: .012em !important;
+    word-spacing: .035em;
+  }
+
+  h1,
+  .section-title,
+  .release-title,
+  .empty,
+  .social-link {
+    line-height: 1.22 !important;
+    letter-spacing: .015em !important;
+    padding-top: .16em;
+    padding-bottom: .12em;
+    overflow: visible !important;
+  }
+
+  h1 {
+    line-height: 1.26 !important;
+  }
+
+  p,
+  .hero-copy,
+  .release-text,
+  .show-city,
+  .show-venue {
+    line-height: 1.8 !important;
+    letter-spacing: .018em !important;
+  }
+
+  .hero-copy,
+  .release-text {
+    font-size: 1rem;
+  }
+
+  .brand,
+  .nav-links a,
+  .hero-tag,
+  .eyebrow,
+  .btn,
+  .scroll-note,
+  .section-label,
+  .release-meta,
+  .track-name,
+  .track-status,
+  .time,
+  .show-status,
+  .show-date,
+  .ticket,
+  .photo-card figcaption span,
+  .photo-card figcaption small,
+  footer {
+    line-height: 1.55 !important;
+    letter-spacing: .035em !important;
+    padding-top: .05em;
+    padding-bottom: .04em;
+  }
+
+  /* Prevent clipping in containers that contain text with pointed ascenders. */
+  .nav,
+  .nav-inner,
+  .hero-grid,
+  .actions,
+  .music-grid,
+  .player,
+  .soundcloud-head,
+  .shows,
+  .show,
+  .social-links,
+  .social-link,
+  footer {
+    overflow: visible;
+  }
+
+  .track-name {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  @media (max-width: 760px) {
+    h1,
+    .section-title,
+    .release-title,
+    .empty,
+    .social-link {
+      line-height: 1.2 !important;
+      padding-top: .18em;
+      padding-bottom: .12em;
+    }
+
+    .hero-copy,
+    .release-text {
+      font-size: .96rem;
+    }
+
+    .brand,
+    .nav-links a,
+    .hero-tag,
+    .eyebrow,
+    .btn,
+    .section-label,
+    .release-meta,
+    .show-status,
+    .ticket,
+    footer {
+      letter-spacing: .02em !important;
+    }
+  }
+
+
+  /* =========================================================
+     POLARØID SMALL-TEXT LEGIBILITY FIX
+     Same custom font, but tuned specifically for small UI copy.
+     ========================================================= */
+
+  /* Improve rendering of the custom outlines at small sizes */
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Small UI text: slightly larger, tighter, calmer */
+  .brand,
+  .nav-links a,
+  .hero-tag,
+  .eyebrow,
+  .btn,
+  .scroll-note,
+  .section-label,
+  .release-meta,
+  .soundcloud-head,
+  .soundcloud-head a,
+  .track-name,
+  .track-status,
+  .time,
+  .player-note,
+  .streaming a,
+  .show-status,
+  .show-date,
+  .ticket,
+  .photo-card figcaption span,
+  .photo-card figcaption small,
+  footer {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-synthesis: none !important;
+    text-transform: none;
+    letter-spacing: .012em !important;
+    word-spacing: .02em !important;
+    line-height: 1.45 !important;
+    text-shadow: none !important;
+    transform: none;
+  }
+
+  .brand {
+    font-size: .86rem !important;
+  }
+
+  .nav-links a {
+    font-size: .76rem !important;
+  }
+
+  .hero-tag,
+  .eyebrow {
+    font-size: .76rem !important;
+  }
+
+  .btn {
+    font-size: .76rem !important;
+  }
+
+  .scroll-note {
+    font-size: .70rem !important;
+  }
+
+  .section-label {
+    font-size: .74rem !important;
+  }
+
+  .release-meta {
+    font-size: .76rem !important;
+  }
+
+  .soundcloud-head,
+  .soundcloud-head a,
+  .track-status,
+  .time,
+  .player-note,
+  .streaming a,
+  .ticket {
+    font-size: .70rem !important;
+  }
+
+  .track-name {
+    font-size: .80rem !important;
+  }
+
+  .show-status {
+    font-size: .68rem !important;
+    padding: 8px 10px;
+  }
+
+  .show-date {
+    font-size: .94rem !important;
+  }
+
+  .photo-card figcaption span {
+    font-size: .72rem !important;
+  }
+
+  .photo-card figcaption small {
+    font-size: .62rem !important;
+  }
+
+  footer {
+    font-size: .68rem !important;
+  }
+
+  /* Avoid the pointed letterforms touching box edges */
+  .brand,
+  .nav-links a,
+  .hero-tag,
+  .eyebrow,
+  .btn,
+  .scroll-note,
+  .section-label,
+  .release-meta,
+  .soundcloud-head,
+  .track-name,
+  .track-status,
+  .time,
+  .player-note,
+  .streaming a,
+  .show-status,
+  .show-date,
+  .ticket,
+  .photo-card figcaption span,
+  .photo-card figcaption small,
+  footer {
+    padding-top: .12em;
+    padding-bottom: .10em;
+    overflow: visible !important;
+  }
+
+  /* Keep compact labels uppercase where it helps orientation,
+     but don't stretch the glyphs with excessive tracking */
+  .nav-links a,
+  .hero-tag,
+  .eyebrow,
+  .btn,
+  .section-label,
+  .release-meta,
+  .show-status,
+  .ticket {
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .brand {
+      font-size: .80rem !important;
+    }
+
+    .nav-links a {
+      font-size: .70rem !important;
+    }
+
+    .hero-tag,
+    .eyebrow,
+    .btn,
+    .section-label,
+    .release-meta {
+      font-size: .70rem !important;
+    }
+
+    .soundcloud-head,
+    .soundcloud-head a,
+    .track-status,
+    .time,
+    .player-note,
+    .streaming a,
+    .ticket,
+    footer {
+      font-size: .66rem !important;
+    }
+
+    .photo-card figcaption small {
+      font-size: .58rem !important;
+    }
+  }
+
+
+  /* =========================================================
+     FINAL TYPOGRAPHY SPLIT
+     Polarøid font only for the large display headings.
+     All other text uses a clean, readable system sans-serif.
+     ========================================================= */
+
+  body,
+  body *,
+  body *::before,
+  body *::after,
+  button,
+  input,
+  select,
+  textarea {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Only the big, visually dominant headings keep the Polarøid typeface */
+  h1,
+  .section-title,
+  .release-title,
+  .empty,
+  .social-link {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400 !important;
+    font-synthesis: none !important;
+    text-rendering: geometricPrecision;
+  }
+
+  /* Keep the big display type comfortable and unclipped */
+  h1 {
+    line-height: 1.22 !important;
+    letter-spacing: .01em !important;
+    padding-top: .14em;
+    padding-bottom: .10em;
+    overflow: visible !important;
+  }
+
+  .section-title,
+  .release-title,
+  .empty,
+  .social-link {
+    line-height: 1.16 !important;
+    letter-spacing: .008em !important;
+    padding-top: .10em;
+    padding-bottom: .08em;
+    overflow: visible !important;
+  }
+
+  /* Normal readable UI/body typography */
+  p,
+  .hero-copy,
+  .release-text,
+  .show-city,
+  .show-venue {
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .brand,
+  .nav-links a,
+  .hero-tag,
+  .eyebrow,
+  .btn,
+  .scroll-note,
+  .section-label,
+  .release-meta,
+  .soundcloud-head,
+  .soundcloud-head a,
+  .track-name,
+  .track-status,
+  .time,
+  .player-note,
+  .streaming a,
+  .show-status,
+  .show-date,
+  .ticket,
+  .photo-card figcaption span,
+  .photo-card figcaption small,
+  footer {
+    font-family:"Tour Print",monospace !important;
+    letter-spacing: .045em !important;
+    line-height: 1.4 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
+  .show-status,
+  .section-label,
+  .release-meta,
+  .nav-links a,
+  .btn {
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    h1,
+    .section-title,
+    .release-title,
+    .empty,
+    .social-link {
+      line-height: 1.14 !important;
+    }
+
+    .brand,
+    .nav-links a,
+    .hero-tag,
+    .eyebrow,
+    .btn,
+    .section-label,
+    .release-meta,
+    .show-status,
+    .ticket,
+    footer {
+      letter-spacing: .025em !important;
+    }
+  }
+
+
+  /* CONTACT */
+  #contact {
+    border-top: 1px solid var(--line);
+    padding: 110px 0 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: "CONTACT / POLARØID";
+    position: absolute;
+    right: 3vw;
+    bottom: 2vh;
+    z-index: -1;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: .9;
+    letter-spacing: .02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(143,108,255,.055);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-card {
+    border-top: 2px solid var(--ink);
+  }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-row span {
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .contact-row strong,
+  .contact-row a {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+
+  .contact-row a {
+    transition: color .2s ease, transform .2s ease;
+  }
+
+  .contact-row a:hover {
+    color: var(--acid);
+    transform: translateX(4px);
+  }
+
+  .contact-note {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 760px) {
+    #contact {
+      padding: 90px 0 70px;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .contact-row {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .contact-row strong,
+    .contact-row a {
+      font-size: .98rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+
+  /* =========================================================
+     POLARØID HEADINGS — ALIGNED FINAL PASS
+     Custom font only for large headings.
+     All capital glyphs share one cap height and baseline.
+     ========================================================= */
+  h1,
+  .section-title,
+  .release-title,
+  .empty,
+  .social-link {
+    font-family:"Tour Print",monospace !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-synthesis: none !important;
+
+    /* Use the font's own normalized side bearings instead of artificial tracking. */
+    letter-spacing: 0 !important;
+    word-spacing: .06em !important;
+
+    /* Keep every letter visually on one horizontal line. */
+    transform: none !important;
+
+    /* Enough vertical room for the pointed terminals. */
+    line-height: 1.14 !important;
+    padding-top: .16em;
+    padding-bottom: .12em;
+    overflow: visible !important;
+
+    font-kerning: normal;
+    text-rendering: geometricPrecision;
+  }
+
+  h1 {
+    line-height: 1.16 !important;
+  }
+
+  /* Keep the heading containers from clipping the new consistent cap height. */
+  .hero-grid,
+  #music .container,
+  #live .container,
+  #gallery .container,
+  #socials .container,
+  #contact .container {
+    overflow: visible;
+  }
+
+  @media (max-width: 760px) {
+    h1,
+    .section-title,
+    .release-title,
+    .empty,
+    .social-link {
+      line-height: 1.12 !important;
+      padding-top: .18em;
+      padding-bottom: .14em;
+    }
+  }
+
+
+  /* =========================================================
+     POLARØID — COMPLETE SITE UPGRADE
+     ========================================================= */
+
+  /* Mobile fullscreen menu */
+  .menu-toggle {
+    display: none;
+    border: 1px solid var(--line);
+    background: rgba(7,7,8,.72);
+    color: var(--ink);
+    padding: 9px 12px;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .menu-toggle span,
+  .menu-toggle b {
+    font-family:"Tour Print",monospace !important;
+    font-size: .72rem;
+    letter-spacing: .05em;
+  }
+
+  .menu-toggle b {
+    color: var(--acid);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform .25s ease;
+  }
+
+  body.menu-open .menu-toggle b { transform: rotate(45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 850;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(143,108,255,.18), transparent 33%),
+      radial-gradient(circle at 12% 80%, rgba(200,255,0,.07), transparent 30%),
+      #070708;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity .28s ease, transform .28s ease, visibility .28s;
+  }
+
+  .mobile-menu.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-menu nav {
+    width: min(88vw, 560px);
+    display: grid;
+  }
+
+  .mobile-menu nav a {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(236,236,231,.16);
+  }
+
+  .mobile-menu nav a small {
+    color: var(--violet);
+    font-size: .68rem;
+    font-family:"Tour Print",monospace !important;
+  }
+
+  .mobile-menu nav a span {
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(2rem, 11vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .mobile-menu-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 6vw;
+    right: 6vw;
+    color: var(--muted);
+    font-size: .62rem;
+    letter-spacing: .08em;
+  }
+
+  body.menu-open { overflow: hidden; }
+
+
+  /* Release archive treatment */
+  .release-archive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 9px 0 16px;
+  }
+
+  .release-archive span {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    color: var(--muted);
+    font-size: .64rem;
+    letter-spacing: .06em;
+  }
+
+  .release-archive span:nth-child(2) {
+    color: var(--acid);
+    border-color: rgba(200,255,0,.34);
+  }
+
+  .cover-art {
+    --coverShift: 0px;
+    --coverTilt: -1deg;
+    transform-style: preserve-3d;
+    perspective: 900px;
+  }
+
+  .cover-art .release-cover-image {
+    transform: translate3d(0, var(--coverShift), 0) rotate(var(--coverTilt));
+    transition: transform .18s linear, filter .28s ease;
+    will-change: transform;
+  }
+
+  .cover-art:hover .release-cover-image {
+    filter: contrast(1.06) saturate(1.04);
+  }
+
+  /* Lyric-style signal interlude using the actual song title (no invented lyrics) */
+  .lyric-interlude {
+    position: relative;
+    min-height: 68vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-top: 1px solid rgba(143,108,255,.24);
+    border-bottom: 1px solid rgba(200,255,0,.18);
+    background:
+      linear-gradient(115deg, rgba(143,108,255,.07), transparent 35%),
+      linear-gradient(295deg, rgba(145,182,200,.05), transparent 30%);
+  }
+
+  .lyric-interlude .container {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .lyric-kicker,
+  .lyric-code {
+    font-family:"Tour Print",monospace !important;
+    color: var(--muted);
+    font-size: .68rem;
+    letter-spacing: .12em;
+  }
+
+  .lyric-line {
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(4.2rem, 13vw, 11rem);
+    line-height: 1.05 !important;
+    letter-spacing: 0 !important;
+    margin: 22px 0;
+    text-shadow:
+      4px 0 0 rgba(143,108,255,.15),
+      -4px 0 0 rgba(200,255,0,.07);
+  }
+
+  .lyric-track {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 12%;
+    white-space: nowrap;
+    font-size: clamp(2rem, 7vw, 6rem);
+    letter-spacing: .12em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(236,236,231,.035);
+    transform: rotate(-5deg);
+    animation: lyricTrack 22s linear infinite;
+  }
+
+  @keyframes lyricTrack {
+    from { transform: translateX(0) rotate(-5deg); }
+    to { transform: translateX(-18%) rotate(-5deg); }
+  }
+
+  /* Live archive numbering */
+  #live .show {
+    grid-template-columns: 58px 110px 120px 1fr 1fr auto !important;
+  }
+
+  .show-index {
+    color: var(--violet);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    align-self: center;
+  }
+
+  #live .show:first-child .show-index { color: var(--acid); }
+
+  #live .show:hover .show-index::after {
+    content: " / ARCHIVED";
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  #live .show:first-child:hover .show-index::after {
+    content: " / NEXT";
+  }
+
+  /* Fullscreen gallery */
+  .photo-card {
+    cursor: zoom-in;
+  }
+
+  .photo-card:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 5px;
+  }
+
+  .gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(2,2,3,.97);
+    display: grid;
+    grid-template-columns: 80px minmax(0,1fr) 80px;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .24s ease, visibility .24s;
+  }
+
+  .gallery-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lightbox-stage {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+
+  .lightbox-stage img {
+    display: block;
+    max-width: min(84vw, 1500px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 0 70px rgba(143,108,255,.10);
+  }
+
+  .lightbox-caption {
+    width: min(84vw, 1500px);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .lightbox-caption strong,
+  .lightbox-caption span,
+  .lightbox-counter,
+  .lightbox-close,
+  .lightbox-arrow {
+    font-family:"Tour Print",monospace !important;
+  }
+
+  .lightbox-caption strong { font-size: .78rem; color: var(--ink); }
+  .lightbox-caption span { font-size: .68rem; color: var(--muted); }
+
+  .lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    z-index: 3;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: #09090a;
+    padding: 10px 13px;
+    cursor: pointer;
+    font-size: .68rem;
+  }
+
+  .lightbox-arrow {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 2rem;
+    cursor: pointer;
+    height: 100%;
+  }
+
+  .lightbox-arrow:hover { color: var(--acid); }
+
+  .lightbox-counter {
+    position: absolute;
+    bottom: 24px;
+    right: 28px;
+    color: var(--violet);
+    font-size: .7rem;
+    letter-spacing: .08em;
+  }
+
+  body.lightbox-open { overflow: hidden; }
+
+  /* EPK / Contact */
+  #contact {
+    background:
+      radial-gradient(circle at 90% 20%, rgba(143,108,255,.08), transparent 33%),
+      transparent;
+  }
+
+  .epk-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: 24px;
+    min-width: min(100%, 330px);
+    border: 1px solid rgba(200,255,0,.42);
+    padding: 14px 16px;
+    color: var(--acid);
+    font-size: .74rem;
+    letter-spacing: .06em;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+
+  .epk-download:hover {
+    background: var(--acid);
+    color: #060607;
+    transform: translateY(-2px);
+  }
+
+  .contact-note small {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .63rem;
+  }
+
+  /* Footer sign-off */
+  .footer-signal {
+    border-top: 1px solid rgba(236,236,231,.08);
+    margin-top: 24px;
+    padding-top: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .65rem;
+    letter-spacing: .12em;
+  }
+
+  /* Five-click logo Easter egg */
+  .logo-wrap { cursor: pointer; }
+
+  .signal-overload-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-content: center;
+    gap: 10px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px),
+      #050506;
+  }
+
+  .signal-overload-screen div {
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(4rem, 16vw, 12rem);
+    line-height: 1;
+    color: var(--ink);
+    text-shadow:
+      9px 0 0 rgba(255,77,61,.35),
+      -9px 0 0 rgba(145,182,200,.3);
+  }
+
+  .signal-overload-screen small {
+    color: var(--acid);
+    letter-spacing: .14em;
+  }
+
+  .signal-overload-screen.active {
+    visibility: visible;
+    animation: signalLost 2.6s steps(1,end) forwards;
+  }
+
+  @keyframes signalLost {
+    0% { opacity: 0; transform: translateX(0); }
+    7% { opacity: 1; transform: translateX(-8px); }
+    14% { transform: translateX(9px); filter: contrast(1.5); }
+    21% { opacity: .28; }
+    28%, 72% { opacity: 1; transform: translateX(0); }
+    79% { transform: translateX(5px); }
+    90% { opacity: .6; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+
+  /* Header in front of mobile menu */
+  .nav { z-index: 1000; }
+
+  @media (max-width: 900px) {
+    #live .show {
+      grid-template-columns: 44px 92px 100px 1fr auto !important;
+    }
+    #live .show-venue { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none !important; }
+    .menu-toggle { display: inline-flex; }
+
+
+    .lyric-interlude { min-height: 58vh; }
+
+    #live .show {
+      grid-template-columns: 38px 74px 70px 1fr !important;
+      gap: 10px !important;
+    }
+    #live .show-city { min-width: 0; }
+    #live .ticket { grid-column: 4; }
+    #live .show-index { font-size: .58rem; }
+    #live .show:hover .show-index::after { content: "" !important; }
+
+    .gallery-lightbox {
+      grid-template-columns: 42px minmax(0,1fr) 42px;
+    }
+    .lightbox-stage img {
+      max-width: 82vw;
+      max-height: 72vh;
+    }
+    .lightbox-caption {
+      width: 82vw;
+      display: grid;
+      gap: 5px;
+    }
+    .lightbox-close { top: 76px; right: 14px; }
+    .lightbox-counter { bottom: 18px; right: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyric-track {
+      animation: none !important;
+    }
+    .cover-art .release-cover-image {
+      transform: none !important;
+    }
+  }
+
+  /* =========================================================
+     IMPRINT
+     ========================================================= */
+  .imprint-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    cursor: pointer;
+    font-family:"Tour Print",monospace !important;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+    transition: color .2s ease;
+  }
+
+  .imprint-link:hover {
+    color: var(--acid);
+  }
+
+  .imprint-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows .38s ease,
+      opacity .25s ease;
+  }
+
+  .imprint-panel.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .imprint-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .imprint-box {
+    margin-top: 26px;
+    padding: 28px 0 8px;
+    border-top: 1px solid rgba(236,236,231,.16);
+  }
+
+  .imprint-box h3 {
+    margin: 0 0 18px;
+    font-family:"Tour Print",monospace !important;
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    font-weight: 400 !important;
+    line-height: 1.08;
+    letter-spacing: 0 !important;
+  }
+
+  .imprint-grid {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px 22px;
+    max-width: 700px;
+  }
+
+  .imprint-grid dt {
+    color: var(--muted);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .imprint-grid dd {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .imprint-grid a {
+    color: var(--ink);
+    transition: color .2s ease;
+  }
+
+  .imprint-grid a:hover {
+    color: var(--acid);
+  }
+
+  .imprint-note {
+    margin-top: 20px;
+    max-width: 720px;
+    color: var(--muted);
+    font-size: .72rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 620px) {
+    .imprint-grid {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .imprint-grid dd {
+      margin-bottom: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .imprint-panel {
+      transition: none !important;
+    }
+  }
+
+
+  /* =========================================================
+     COLLAPSIBLE GALLERY
+     ========================================================= */
+  .gallery-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 34px;
+    min-width: 210px;
+    margin: 24px 0 8px;
+    padding: 13px 15px;
+    border: 1px solid rgba(236,236,231,.25);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-family:"Tour Print",monospace !important;
+    font-size: .72rem;
+    letter-spacing: .055em;
+    transition:
+      color .2s ease,
+      border-color .2s ease,
+      background .2s ease;
+  }
+
+  .gallery-toggle b {
+    color: var(--acid);
+    font-family:"Tour Print",monospace !important;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform .25s ease;
+  }
+
+  .gallery-toggle:hover {
+    color: var(--acid);
+    border-color: rgba(200,255,0,.55);
+  }
+
+  .gallery-toggle[aria-expanded="true"] b {
+    transform: rotate(45deg);
+  }
+
+  .gallery-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows .55s cubic-bezier(.22,.75,.18,1),
+      opacity .35s ease;
+  }
+
+  .gallery-collapse.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .gallery-collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .gallery-collapse .photo-gallery {
+    padding-top: 34px;
+    padding-bottom: 6px;
+  }
+
+  @media (max-width: 760px) {
+    .gallery-toggle {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .gallery-collapse .photo-gallery {
+      padding-top: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-collapse,
+    .gallery-toggle b {
+      transition: none !important;
+    }
+  }
+
+
+  /* Collapsible release archive */
+  .previous-releases { margin-top: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .previous-releases > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 0; list-style: none; cursor: pointer;
+    color: var(--ink); font: 700 .7rem var(--mono); letter-spacing: .12em;
+  }
+  .previous-releases > summary::-webkit-details-marker { display: none; }
+  .previous-releases > summary::after { content: "+"; color: var(--acid); font-size: 1.3rem; }
+  .previous-releases[open] > summary::after { content: "−"; }
+  .previous-releases > summary:hover { color: var(--acid); }
+  .previous-releases > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; }
+  .previous-release { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 32px; align-items: center; padding: 8px 0 30px; }
+  .previous-release-cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border: 1px solid var(--line); }
+  .previous-release-title { margin: 12px 0; font: 900 clamp(2rem, 4vw, 3.5rem)/1 var(--display); letter-spacing: .01em; }
+  @media (max-width: 600px) {
+    .previous-release { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .previous-release-cover { max-width: 280px; }
+  }
+
+  .previous-release > div { min-width: 0; }
+  .previous-release .player::before { content: none; }
+  .previous-release .soundcloud-head, .previous-release .soundcloud-gate { flex-wrap: wrap; }
+
+
+  /* Near-black purple page background */
+  html,
+  body,
+  main,
+  main > section,
+  #contact,
+  footer,
+  .nav.scrolled,
+  .mobile-menu {
+    background: var(--bg);
+  }
+
+  .site-atmosphere,
+  body::before,
+  body::after,
+  .hero::before,
+  .hero::after,
+  .hero .logo-wrap::after,
+  #music::before,
+  #live::before,
+  #gallery::before,
+  #socials::before,
+  #contact::before {
+    display: none;
+  }
+
+  /* Compact landing: retain the original one-screen hero height. */
+  .nav-inner {
+    justify-content: flex-end;
+  }
+
+  /* Buttons fade in after the visitor scrolls a short distance. */
+  .hero .actions.reveal {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px);
+    filter: none;
+    transition: opacity .35s ease, transform .35s ease, visibility .35s ease;
+  }
+  body.hero-buttons-visible .hero .actions.reveal {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .actions.reveal { transition: none; }
+  }
+
+
+  /* Mobile event list: two clear columns, no squeezed date or missing venue. */
+  @media (max-width: 760px) {
+    #live .show {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      column-gap: 14px;
+      row-gap: 8px;
+      align-items: start;
+      padding: 22px 0;
+    }
+    #live .show > * { min-width: 0; }
+    #live .show .show-index {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: .6rem;
+      align-self: center;
+    }
+    #live .show .show-status {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      font-size: .56rem !important;
+      padding: 5px 7px;
+      white-space: nowrap;
+    }
+    #live .show .show-date {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 1.1rem !important;
+      white-space: nowrap;
+    }
+    #live .show .ticket {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      align-self: center;
+      font-size: .65rem !important;
+      white-space: nowrap;
+    }
+    #live .show .show-city {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      font-size: .95rem;
+    }
+    #live .show .show-venue {
+      display: block;
+      grid-column: 1 / -1;
+      grid-row: 4;
+      font-size: .82rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    #live .show:hover { padding-left: 0; }
+  }
+
+
+  /* Live schedule — isolated layout, consistent on desktop and mobile */
+  #live .live-schedule { display:grid; gap:42px; }
+  #live .live-group { padding:0; margin:0; border:0; min-width:0; }
+  #live .live-group-title { margin:0 0 14px; padding:0; font-family:"Tour Print",monospace !important; font-size:.78rem; font-weight:700; letter-spacing:.1em; line-height:1.5; text-transform:uppercase; color:var(--acid); }
+  #live .live-archive .live-group-title { color:var(--violet); }
+  #live .live-list { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+  #live .live-event { position:relative; display:grid; grid-template-columns:minmax(116px, 145px) minmax(0,1fr) auto; align-items:center; column-gap:24px; row-gap:6px; min-width:0; padding:20px 22px; border:1px solid var(--line); background:rgba(236,236,231,.025); }
+  #live .live-event-next { border-left:3px solid var(--acid); background:rgba(200,255,0,.035); padding-left:20px; }
+  #live .live-event-next .live-date { color:var(--acid); }
+  #live .live-date { font-family:"Tour Print",monospace !important; font-size:1rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #live .live-info { min-width:0; }
+  #live .live-name { margin:0; padding:0; color:var(--ink); font-family:"Tour Print",monospace !important; font-weight:700; font-size:clamp(1rem,1.8vw,1.28rem); letter-spacing:0; line-height:1.4; overflow-wrap:anywhere; }
+  #live .live-name a { color:inherit; text-decoration:underline; text-decoration-color:var(--muted); text-underline-offset:.2em; }
+  #live .live-name a:hover, #live .live-name a:focus-visible { color:var(--acid); }
+  #live .live-place { display:block; margin-top:5px; font-size:.8rem; color:var(--muted); line-height:1.4; }
+  #live .live-time { font-family:"Tour Print",monospace !important; font-size:.78rem; color:var(--acid); white-space:nowrap; text-align:right; }
+  #live .live-next-label { grid-column:1/-1; grid-row:1; color:var(--acid); font-size:.65rem; font-weight:700; letter-spacing:.1em; line-height:1.4; }
+  #live .live-archive .live-list { gap:0; border-top:1px solid var(--line); }
+  #live .live-archive .live-event { border:0; border-bottom:1px solid var(--line); background:none; padding:15px 0; grid-template-columns:minmax(116px,145px) minmax(0,1fr); }
+  #live .live-archive .live-date { color:var(--muted); font-size:.86rem; }
+  #live .live-archive .live-name { font-size:1rem; }
+  #live .live-archive .live-time, #live .live-archive .live-next-label { display:none; }
+  #live .live-empty { margin:0; color:var(--muted); padding:16px 0; }
+  @media(max-width:700px) {
+    #live .live-schedule { gap:30px; }
+    #live .live-event { grid-template-columns:minmax(0,1fr) auto; gap:10px 8px; padding:16px; }
+    #live .live-event-next { padding-left:14px; }
+    #live .live-info { grid-column:1/-1; grid-row:2; }
+    #live .live-time { grid-column:2; grid-row:1; font-size:.72rem; }
+    #live .live-event-next .live-date, #live .live-event-next .live-time { grid-row:2; }
+    #live .live-event-next .live-info { grid-row:3; }
+    #live .live-archive .live-event { grid-template-columns:96px minmax(0,1fr); column-gap:12px; align-items:start; }
+    #live .live-archive .live-info { grid-column:2; grid-row:1; }
+    #live .live-archive .live-date { padding-top:3px; }
+  }
+
+
+  #live .live-archive-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  #live .live-archive-heading .live-group-title { margin:0; }
+  #live .live-archive-link { color:var(--muted); font-family:"Tour Print",monospace !important; font-size:.72rem; letter-spacing:.1em; text-decoration:none; text-transform:uppercase; padding:4px 0; border-bottom:1px solid var(--line); }
+  #live .live-archive-link:hover, #live .live-archive-link:focus-visible { color:var(--violet); border-color:var(--violet); }
+
+
+/* ARCHIVE-INSPIRED DESIGN — original page markup and interaction code retained. */
+@font-face{font-family:"Tour Print";src:url(/assets/epk/fonts/tour-print.ttf) format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{--bg:#000;--ink:#d2c9b3;--muted:#a39887;--acid:#ded5c1;--violet:#b6ad9b;--ice:#b6ad9b;--red:#2b151c;--panel:#130b0d;--line:rgba(210,201,179,.15);--display:"Tour Print",monospace;--mono:"Tour Print",monospace;--sans:"Tour Print",monospace}
+html,body{background:#000!important;color:var(--ink);font-family:"Tour Print",monospace !important}
+body *:not(svg):not(svg *){font-family:"Tour Print",monospace !important}
+body{font-size:clamp(13px,1.8vw,17px);line-height:1.4}
+.container{width:min(850px,calc(100% - clamp(44px,12vw,110px)));max-width:850px}
+.site-atmosphere,.hero::before,.hero::after,#music::before,#live::before,#gallery::before,#contact::before,.section-label::after,.footer-signal{display:none!important}
+.nav,.nav.scrolled{background:#000;border:0;backdrop-filter:none;box-shadow:none}
+.nav-inner{min-height:65px;justify-content:center}
+.nav-links{width:100%;justify-content:space-between;gap:12px}
+.nav-links a{color:var(--ink);font-weight:400;letter-spacing:0!important;font-size:clamp(11px,1.7vw,14px)!important;filter:url(#preview-print-wear)}
+.menu-toggle{border:0;background:transparent;color:var(--ink)}
+.mobile-menu{background:#000!important}
+.mobile-menu-noise{display:none}
+.mobile-menu nav a{border-bottom:1px solid var(--line)}
+.mobile-menu nav a small{color:var(--muted)}
+.mobile-menu nav a span{font-size:clamp(2rem,9vw,3.8rem);color:var(--ink)}
+.hero{min-height: min(850px,100svh);padding:104px 0 70px;background:#000}
+.hero-grid{gap:22px}
+.hero .logo-wrap{display:grid;place-items:center;aspect-ratio:1;width:min(76%,440px);padding:0;max-width:100%;background:#2b151c!important;filter:none;overflow:hidden;isolation:isolate}
+.hero .logo-wrap::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.075;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
+.hero .logo-wrap::after{content:none!important}
+.hero .logo-vector-crisp{width:82%;height:auto;max-width:82%;color:#dfd5c3;animation:none!important;transform:none!important;mix-blend-mode:normal;filter:none!important}
+.actions{gap:12px 24px}
+.btn,.btn.primary,.epk-download,.gallery-toggle,.soundcloud-load-btn{min-width:0;border:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;text-transform:uppercase;font-weight:400;letter-spacing:0!important;padding:12px 0;filter:none}
+.btn:hover,.btn.primary:hover{transform:translateY(-2px);text-decoration:underline}
+.hero .actions .btn{padding:10px 0}
+.scroll-note{color:var(--muted);letter-spacing:.02em!important}
+main>section:not(.hero),#contact{border:0!important;background:none!important;padding:clamp(70px,10vw,120px) 0!important}
+.section-label{display:none}
+.section-title{font-size:clamp(28px,5.5vw,52px)!important;font-weight:400;line-height:1.1!important;letter-spacing:-.025em!important;margin:0 0 34px;text-shadow:none!important;color:var(--ink);text-transform:uppercase}
+.section-title br{display:none}
+.section-title.reveal.visible{filter:url(#preview-print-wear);text-shadow:none!important}
+.music-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,48px)}
+#music .cover.cover-art{border:0;background:#2b151c!important}
+.cover::before,.cover::after{display:none!important}
+.release-title,.previous-release-title{font-size:clamp(30px,5vw,48px)!important;font-weight:400;line-height:1.1;letter-spacing:0!important;color:var(--ink)}
+.release-meta,.release-text,.release-archive span,.streaming a{letter-spacing:0!important;color:var(--ink);font-weight:400}
+.release-archive{gap:8px 12px}
+.release-archive span{border:0!important;padding:0}
+.streaming a{border:0!important;background:transparent!important;padding:8px 0;color:var(--ink)!important;text-decoration:underline;box-shadow:none}
+.previous-releases{border-color:var(--line)}
+.previous-releases>summary{letter-spacing:0;font-weight:400}
+#live .live-schedule{gap:40px}
+#live .live-group-title,#live .live-archive-link{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.83em}
+#live .live-list,#live .live-archive .live-list{gap:0;border:0}
+#live .live-event,#live .live-archive .live-event{background:none;border:0;padding:4px 0;grid-template-columns:7ch 10.5ch minmax(0,1fr) auto;gap:clamp(8px,2.5vw,22px);align-items:start}
+#live .live-info,#live .live-archive .live-info{display:contents}
+#live .live-date,#live .live-archive .live-date,#live .live-place,#live .live-name,#live .live-archive .live-name,#live .live-time{font-size:clamp(12px,1.9vw,16px)!important;font-weight:400;line-height:1.2!important;letter-spacing:-.02em!important;color:var(--ink);margin:0;padding:0;text-transform:uppercase;filter:url(#preview-print-wear)}
+#live .live-date{grid-column:1;grid-row:1}
+#live .live-place{grid-column:2;grid-row:1}
+#live .live-name{grid-column:3;grid-row:1}
+#live .live-time{grid-column:4;grid-row:1;color:var(--muted)}
+#live .live-next-label{display:none}
+#live .live-name a{text-decoration-color:var(--muted)}
+#live .live-event-next{border:0;background:none}
+.gallery-toggle{width:auto;gap:15px}
+.photo-card{border:0!important;background:none!important;box-shadow:none!important}
+.photo-card img{filter:grayscale(1) contrast(1.04);transition:filter .3s ease,transform .3s ease}
+.photo-card:hover img{filter:grayscale(.15)}
+.photo-card figcaption{background:#000!important;color:var(--ink);border:0!important}
+.social-link{font-size:clamp(24px,4.5vw,40px)!important;letter-spacing:0!important;border-color:var(--line);font-weight:400!important;box-shadow:none!important}
+.social-link small{color:var(--muted);font-size:12px}
+.contact-card{border-top:0}
+.contact-row{border-color:var(--line);padding:12px 0;gap:18px}
+.contact-row a,.contact-row strong{color:var(--ink);font-weight:400}
+.contact-note small{color:var(--muted)}
+footer{background:#000!important;border-color:var(--line);color:var(--muted)}
+.imprint-box{background:#000!important;border-color:var(--line)}
+@media(max-width:760px){
+.container{width:86%;max-width:850px}
+.nav-inner{justify-content:flex-end}
+.hero .logo-wrap{width:82%}
+.hero{padding-top:90px;min-height:86svh}
+.music-grid{grid-template-columns:1fr;gap:24px}
+#music .cover.cover-art{width:82%;margin:auto}
+#live .live-event,#live .live-archive .live-event{grid-template-columns:6.5ch 10.1ch minmax(0,1fr);gap:3px 8px;padding:5px 0}
+#live .live-date,#live .live-archive .live-date,#live .live-place,#live .live-name,#live .live-archive .live-name,#live .live-time{font-size:clamp(10.5px,3.05vw,14px)!important}
+#live .live-time{grid-column:3;grid-row:2;text-align:left}
+.contact-row{grid-template-columns:1fr;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.section-title.reveal.visible{filter:none}}
+
+
+/* UNIFIED TOUR PRINT — typography, spacing, and old UI cleanup */
+html,body,body *,body *::before,body *::after{font-family:"Tour Print",monospace!important;font-synthesis:none!important}
+:root{--ink:#d2c9b3;--muted:#b6ad9b;--line:rgba(210,201,179,.19)}
+body{font-size:clamp(13px,1.8vw,17px);line-height:1.4}
+h1,h2,h3,h4,p,a,button,summary,small,strong,time{font-weight:400!important}
+.section-title,.release-title,.previous-release-title,.social-link,.imprint-box h3{letter-spacing:0!important;word-spacing:normal!important;line-height:1.18!important;font-weight:400!important}
+.section-title{font-size:clamp(25px,4.8vw,43px)!important;margin:0 0 24px!important;overflow-wrap:normal}
+.release-title,.previous-release-title{font-size:clamp(26px,4.5vw,40px)!important;margin:13px 0 15px}
+.section-title:not(.reveal),.section-title.reveal.visible,.release-title:not(.reveal),.release-title.reveal.visible,.previous-release-title,.social-link>span,.social-link>small,.menu-toggle span,.nav-links a,.btn,.scroll-note,.release-meta:not(.reveal),.release-meta.reveal.visible,.streaming a,.gallery-toggle span,.epk-download,.previous-releases>summary,.soundcloud-head a,.soundcloud-load-btn,.imprint-link,.live-archive-link{filter:url(#preview-print-wear);text-shadow:none!important;-webkit-text-stroke:.20px currentColor}
+.release-text,.contact-note p,.soundcloud-gate-copy span,.contact-note small{line-height:1.5!important;letter-spacing:0!important;word-spacing:normal!important}
+.release-meta,.release-archive span,.streaming a,.btn,.scroll-note,.gallery-toggle,.epk-download,.menu-toggle,.previous-releases>summary,.soundcloud-head,.soundcloud-load-btn,.imprint-link{font-size:clamp(12px,1.75vw,15px)!important;line-height:1.35!important;letter-spacing:0!important}
+.menu-toggle b,.gallery-toggle b{font-size:18px!important}
+.menu-toggle span,.menu-toggle b{letter-spacing:0!important}
+.hero .logo-wrap{position:relative;display:block;aspect-ratio:1!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:start;padding:0!important}
+.hero .logo-vector-crisp{position:absolute;left:50%;top:50%;width:82%!important;height:auto!important;max-width:82%;max-height:82%;margin:0!important;transform:translate(-50%,-50%)!important;animation:none!important;transition:none!important;filter:none!important}
+.hero .logo-wrap::before,.hero .logo-wrap::after{animation:none!important;transition:none!important}
+.hero{min-height:0!important;padding:105px 0 70px!important}
+.hero-grid{gap:25px}
+.hero .actions.reveal{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .35s ease,transform .35s ease}
+.hero .actions.reveal:not(.visible){opacity:0;transform:translateY(14px)}
+.hero .actions.reveal.visible{opacity:1;transform:translateY(0)}
+.hero .actions .btn{padding:4px 0}
+.scroll-note{position:static;margin:26px 0 0}
+main>section:not(.hero),#contact{padding:clamp(42px,7vw,72px) 0!important;min-height:0!important}
+#socials,.socials{min-height:0!important;display:block;align-content:normal}
+#socials::before{display:none!important}
+#gallery .section-title{margin-bottom:12px!important}
+.gallery-toggle{margin:0!important;padding:8px 0!important}
+.gallery-collapse:not(.open){padding:0!important;margin:0!important}
+.social-links{border-top:1px solid var(--line)}
+.social-link{font-size:clamp(20px,3.7vw,30px)!important;padding:9px 0!important}
+.social-link small{font-size:12px!important;letter-spacing:0!important}
+#music .cover.cover-art{background:#000!important}
+#music .release-cover-image{object-fit:cover}
+.release-archive{margin:8px 0 10px;gap:5px 11px}
+.release-text{margin:8px 0 15px}
+.streaming{margin-top:15px}
+.previous-releases{margin-top:32px}
+.previous-releases>summary{padding:14px 0}
+.previous-release-cover{aspect-ratio:1;object-fit:cover}
+.player.soundcloud-player{padding:0!important;margin-top:20px;background:transparent!important;box-shadow:none!important;border:0!important}
+.player::before,.player::after{display:none!important}
+.soundcloud-head{padding:0 0 10px;gap:8px}
+.soundcloud-gate{min-height:0!important;background:#160e11!important;border:1px solid var(--line);padding:14px!important;gap:12px}
+.soundcloud-gate-copy strong{font-size:16px}
+.soundcloud-gate-copy span{font-size:12px!important}
+.soundcloud-load-btn{padding:5px 0!important;text-decoration:underline;text-underline-offset:3px}
+.soundcloud-load-btn:hover{box-shadow:none!important}
+#contact .contact-grid{gap:24px}
+.contact-note{margin:0;max-width:none}
+.contact-note .epk-download{display:inline-flex;gap:12px;margin-top:8px;padding:8px 0}
+.contact-note small{margin-top:8px}
+.contact-row{gap:8px;padding:10px 0}
+#live .live-date,#live .live-archive .live-date,#live .live-name,#live .live-archive .live-name,#live .live-place,#live .live-time{font-family:"Tour Print",monospace!important;font-weight:400!important;-webkit-text-stroke:.20px currentColor}
+@media(max-width:760px){
+.hero{padding:85px 0 50px!important}
+.hero .logo-wrap{width:82%!important}
+.hero .actions{gap:10px 15px}
+.hero .actions .btn{font-size:11px!important}
+main>section:not(.hero),#contact{padding:44px 0!important}
+.section-title{font-size:clamp(24px,6.4vw,34px)!important;margin-bottom:22px!important}
+.music-grid{gap:20px}
+.social-link{padding:8px 0!important}
+#contact .contact-grid{gap:20px}
+#contact .contact-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.hero .actions.reveal:not(.visible){opacity:1;transform:none}.section-title.reveal.visible{filter:none}}
+
+
+/* COMPACT PRINT TYPOGRAPHY — use the approved archive's actual optical scale. */
+body{font-size:clamp(13px,1.65vw,16px)}
+.section-title,.release-title,.previous-release-title,.imprint-box h3{
+  font-size:clamp(18px,2.7vw,28px)!important;
+  line-height:1.18!important;letter-spacing:-.025em!important;
+  text-transform:uppercase;font-weight:400!important;
+  -webkit-text-stroke:.26px currentColor;
+}
+.section-title{margin-bottom:20px!important}
+.social-link{font-size:clamp(16px,2.1vw,22px)!important;letter-spacing:-.025em!important;line-height:1.2!important}
+.social-link>span{font-size:inherit!important}
+.release-text,.contact-note p,.contact-row a,.contact-row strong,.imprint-grid dd,.imprint-grid dt{
+  font-size:clamp(13px,1.65vw,16px)!important;letter-spacing:-.015em!important;line-height:1.45!important
+}
+.release-meta,.release-archive span,.streaming a,.btn,.scroll-note,.gallery-toggle,.epk-download,.menu-toggle,.previous-releases>summary,.soundcloud-head,.soundcloud-load-btn,.imprint-link{
+  font-size:clamp(11px,1.55vw,14px)!important;letter-spacing:-.02em!important;line-height:1.25!important
+}
+.mobile-menu nav a span{font-size:clamp(22px,5.7vw,36px)!important;letter-spacing:-.025em!important;line-height:1.2!important}
+.soundcloud-gate-copy strong{font-size:14px!important}
+.section-title.reveal.visible,.release-title.reveal.visible,.section-title:not(.reveal),.release-title:not(.reveal),.previous-release-title,.imprint-box h3,.mobile-menu nav a span{filter:url(#heading-print-wear);-webkit-text-stroke:.26px currentColor;text-shadow:none!important}
+.release-text:not(.reveal),.release-text.reveal.visible,.contact-note p,.contact-note small,.contact-row a,.contact-row strong,.contact-row>span,.soundcloud-gate-copy,.soundcloud-head>span,.release-archive.reveal.visible,.release-archive:not(.reveal),.imprint-grid dt,.imprint-grid dd,.imprint-note,.footer-row>span,.photo-card figcaption,.lightbox-caption,.lightbox-counter,.lightbox-close,.lightbox-arrow,.menu-toggle b,.gallery-toggle b,.mobile-menu nav a small,.mobile-menu-footer{
+  filter:url(#preview-print-wear);-webkit-text-stroke:.22px currentColor;text-shadow:none!important
+}
+.social-link>span,.social-link>small,.nav-links a,.btn,.scroll-note,.release-meta:not(.reveal),.release-meta.reveal.visible,.streaming a,.gallery-toggle span,.epk-download,.previous-releases>summary,.soundcloud-head a,.soundcloud-load-btn,.imprint-link,.live-archive-link,.menu-toggle span{-webkit-text-stroke:.26px currentColor}
+@media(max-width:760px){
+.section-title,.release-title,.previous-release-title,.imprint-box h3{font-size:clamp(18px,5.1vw,24px)!important}
+.social-link{font-size:clamp(16px,4.6vw,20px)!important}
+.hero .actions .btn{font-size:11px!important}
+}
+
+
+/* FINAL LIVE GRID — stable columns at every viewport, no inherited NEXT row shifts. */
+@font-face{font-family:"Archive Mono";src:url(/assets/epk/fonts/archive-mono.ttf) format("truetype");font-weight:500;font-style:normal;font-display:swap}
+:root{--heading-print:"Archive Mono",monospace}
+body .section-title,body .release-title,body .previous-release-title,body .imprint-box h3,body .mobile-menu nav a span,body .social-link>span{
+ font-family:var(--heading-print)!important;font-weight:500!important;font-synthesis:none!important;
+ letter-spacing:-.035em!important;line-height:1.18!important;-webkit-text-stroke:0!important;text-shadow:none!important;
+}
+body .section-title{font-size:clamp(20px,3.1vw,32px)!important;margin-bottom:24px!important}
+body .release-title,body .previous-release-title{font-size:clamp(22px,3.2vw,34px)!important}
+body .section-title.reveal.visible,body .release-title.reveal.visible,body .section-title:not(.reveal),body .release-title:not(.reveal),body .previous-release-title,body .imprint-box h3,body .mobile-menu nav a span,body .social-link>span{
+ filter:url(#crisp-heading-ink)
+}
+body .social-link{font-size:clamp(17px,2.3vw,23px)!important}
+body .mobile-menu nav a span{font-size:clamp(23px,5.4vw,36px)!important}
+.hero .logo-wrap{width:min(440px,70.52vw)!important;height:min(440px,70.52vw)!important;aspect-ratio:1!important;min-height:0!important;max-height:none!important;box-sizing:border-box}
+#live .live-schedule{gap:30px}
+#live .live-group{padding:0!important;margin:0;min-width:0;border:0}
+#live .live-group-title,#live .live-archive-link{font-family:var(--heading-print)!important;font-size:12px!important;letter-spacing:.01em!important;font-weight:500!important;color:var(--muted);filter:none;text-decoration:none;-webkit-text-stroke:0}
+#live .live-group-title{margin:0 0 14px;padding:0}
+#live .live-archive-heading{margin:0 0 14px;align-items:center;gap:8px}
+#live .live-archive-heading .live-group-title{margin:0}
+#live .live-list,#live .live-archive .live-list{display:grid;gap:8px;border:0;padding:0;margin:0}
+#live .live-list .live-event,#live .live-list .live-event.live-event-next{
+ display:grid;grid-template-columns:11ch 10.5ch minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;
+ column-gap:clamp(10px,2.4vw,24px);row-gap:3px;align-items:start;
+ font-family:"Tour Print",monospace!important;font-size:clamp(12px,1.9vw,16px)!important;
+ background:none;border:0;margin:0;padding:0;min-width:0;
+}
+#live .live-list .live-event .live-info{display:contents}
+#live .live-list .live-event .live-date,
+#live .live-list .live-event .live-place,
+#live .live-list .live-event .live-name,
+#live .live-list .live-event .live-time{
+ font-family:"Tour Print",monospace!important;font-size:inherit!important;font-weight:400!important;line-height:1.25!important;
+ letter-spacing:-.015em!important;min-width:0;margin:0;padding:0;text-transform:uppercase;
+ -webkit-text-stroke:.16px currentColor;filter:url(#preview-print-wear);
+}
+#live .live-list .live-event .live-date{grid-column:1;grid-row:1;white-space:nowrap}
+#live .live-list .live-event .live-place{grid-column:2;grid-row:1;overflow-wrap:anywhere}
+#live .live-list .live-event .live-name{grid-column:3;grid-row:1;overflow-wrap:anywhere}
+#live .live-list .live-event .live-time{grid-column:3;grid-row:2;text-align:left;justify-self:start;color:var(--muted);white-space:normal;font-size:.9em!important}
+#live .live-list .live-event .live-next-label,#live .live-archive .live-time{display:none}
+#live .live-name a{font:inherit;color:inherit}
+#live .live-empty[hidden]{display:none!important}
+@media(max-width:760px){
+ body .section-title{font-size:clamp(19px,5.5vw,25px)!important}
+ body .release-title,body .previous-release-title{font-size:clamp(20px,5.7vw,26px)!important}
+ #live .live-list .live-event,#live .live-list .live-event.live-event-next{font-size:clamp(10.5px,3vw,13px)!important;grid-template-columns:11ch 10.5ch minmax(0,1fr);column-gap:9px}
+ #live .live-list{gap:11px}
+}
+@media(max-width:350px){
+ #live .live-list .live-event,#live .live-list .live-event.live-event-next{grid-template-columns:11ch minmax(0,1fr);column-gap:10px;row-gap:3px}
+ #live .live-list .live-event .live-place{grid-column:2;grid-row:1}
+ #live .live-list .live-event .live-name{grid-column:2;grid-row:2}
+ #live .live-list .live-event .live-time{grid-column:2;grid-row:3}
+}
+
+
+/* STABLE SCROLL REVEAL — preserve print filters and use consistent entry/exit timing. */
+body .reveal{
+ opacity:0;transition-property:opacity,transform!important;
+ transition-duration:.48s,.65s!important;
+ transition-timing-function:ease,cubic-bezier(.16,1,.3,1)!important;
+ transition-delay:0s!important;will-change:opacity,transform;
+}
+body .reveal.up{transform:translate3d(0,38px,0)}
+body .reveal.left{transform:translate3d(-40px,0,0)}
+body .reveal.right{transform:translate3d(40px,0,0)}
+body .reveal.scale{transform:scale(.94)}
+body .reveal.visible{opacity:1;transform:none}
+body .reveal.visible.reveal-delay-1{transition-delay:.07s!important}
+body .reveal.visible.reveal-delay-2{transition-delay:.12s!important}
+body .reveal.visible.reveal-delay-3{transition-delay:.17s!important}
+body .reveal.visible.reveal-delay-4{transition-delay:.22s!important}
+body .hero .actions.reveal,body.hero-buttons-visible .hero .actions.reveal{
+ opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,20px,0);
+ transition-property:opacity,transform,visibility!important;
+}
+body .hero .actions.reveal.visible,body.hero-buttons-visible .hero .actions.reveal.visible{
+ opacity:1;visibility:visible;pointer-events:auto;transform:none;
+}
+body .hero .logo-wrap.reveal{filter:none}
+body .section-title.reveal,body .release-title.reveal{filter:url(#crisp-heading-ink)}
+body .release-text.reveal,body .release-meta.reveal,body .release-archive.reveal{filter:url(#preview-print-wear)}
+body .social-link.reveal:not(.visible){pointer-events:none}
+@media(max-width:760px){
+ body .reveal.up{transform:translate3d(0,30px,0)}
+ body .reveal.left{transform:translate3d(-22px,0,0)}
+ body .reveal.right{transform:translate3d(22px,0,0)}
+ body .reveal.visible{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body .reveal,body .reveal.visible,body .hero .actions.reveal,body.hero-buttons-visible .hero .actions.reveal{
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;
+ }
+}
+
+
 </style><noscript><style>body .reveal,body .hero .actions.reveal{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important}body .social-link.reveal:not(.visible){pointer-events:auto!important}.gallery-collapse{max-height:none!important;height:auto!important;overflow:visible!important;opacity:1!important;visibility:visible!important}.gallery-toggle{display:none!important}</style></noscript>
 <!-- Syne Mono license:
 Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
@@ -276,7 +3228,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2 class="section-title reveal up">Latest Release.</h2>
       <div class="music-grid">
         <div class="cover cover-art reveal left" aria-label="VICTIM Cover">
-          <img loading="lazy" decoding="async" class="release-cover-image" src="https://d1l1gotk1xybsc.cloudfront.net/eyJrZXkiOiI2MTc5NTNcL2I4NTY3ZjhhLThlMjUtNDQyMy04NzhjLWIwYjVmMzkxYjk2YiIsImJ1Y2tldCI6InJvdXRlbm90ZS1wdXNoIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6bnVsbCwiaGVpZ2h0Ijo1NDB9fX0=" alt="Cover artwork for VICTIM by POLARØID" />
+          <img class="release-cover-image" src="https://d1l1gotk1xybsc.cloudfront.net/eyJrZXkiOiI2MTc5NTNcL2I4NTY3ZjhhLThlMjUtNDQyMy04NzhjLWIwYjVmMzkxYjk2YiIsImJ1Y2tldCI6InJvdXRlbm90ZS1wdXNoIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6bnVsbCwiaGVpZ2h0Ijo1NDB9fX0=" alt="Cover artwork for VICTIM by POLARØID" />
         </div>
         <div>
           <div class="release-meta reveal right">LATEST RELEASE / SPOTIFY</div>
@@ -614,7 +3566,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         : top < height * .88 && bottom > 12;
       return [element, visible];
     });
-    states.forEach(([element, visible]) => { if (element.classList.contains('visible') !== visible) element.classList.toggle('visible', visible); });
+    states.forEach(([element, visible]) => element.classList.toggle('visible', visible));
   };
   const queueReveals = () => {
     if (!revealFrame) revealFrame = requestAnimationFrame(updateReveals);
@@ -696,21 +3648,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Release-cover movement while scrolling
   const coverArt = document.querySelector('.cover-art');
-  let coverFrame = 0;
   const updateCoverMotion = () => {
-    coverFrame = 0;
-    if (!coverArt || reducedMotion.matches) return;
+    if (!coverArt || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = coverArt.getBoundingClientRect();
-    if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
     const center = rect.top + rect.height / 2;
     const viewportCenter = window.innerHeight / 2;
     const normalized = Math.max(-1, Math.min(1, (center - viewportCenter) / window.innerHeight));
     coverArt.style.setProperty('--coverShift', `${normalized * -12}px`);
     coverArt.style.setProperty('--coverTilt', `${normalized * 1.7 - .6}deg`);
   };
-  const queueCoverMotion = () => { if (!coverFrame) coverFrame = requestAnimationFrame(updateCoverMotion); };
-  window.addEventListener('scroll', queueCoverMotion, { passive: true });
-  window.addEventListener('resize', queueCoverMotion, { passive: true });
+  window.addEventListener('scroll', updateCoverMotion, { passive: true });
+  window.addEventListener('resize', updateCoverMotion);
   updateCoverMotion();
 
   // Fullscreen gallery / keyboard / touch
