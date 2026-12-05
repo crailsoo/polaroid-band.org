@@ -2985,6 +2985,11 @@ body .social-link.reveal:not(.visible){pointer-events:none}
 }
 
 
+
+/* Targeted reveal fix. Keep print textures static while animating opacity/position. */
+body .reveal:not(.section-title):not(.release-title):not(.release-text):not(.release-meta):not(.release-archive){filter:none}
+body .reveal.visible.reveal-catchup{transition-delay:0s!important;transition-duration:.18s,.24s!important}
+@media(prefers-reduced-motion:reduce){body .reveal.visible.reveal-catchup{transition:none!important}}
 </style>
 <!-- Syne Mono license:
 Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
@@ -3526,57 +3531,79 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('scroll', updateHeroButtons, { passive: true });
   updateHeroButtons();
 
-  // Stable scroll reveal: measure layout positions, not animated transforms.
+  // Early, one-shot reveals: prepare content before it crosses the viewport edge.
   const revealElements = [...document.querySelectorAll('.reveal')];
+  const pendingReveals = new Set(revealElements);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let revealFrame = 0;
-  const layoutTop = (element) => {
-    let top = 0;
-    for (let node = element; node; node = node.offsetParent) top += node.offsetTop || 0;
-    return top;
+  let revealFrame = 0, revealObserver = null;
+  let previousScroll = window.scrollY, previousTime = performance.now();
+
+  const isAvailable = element => {
+    const collapse = element.closest('.gallery-collapse');
+    const details = element.closest('details:not([open])');
+    return (!collapse || collapse.classList.contains('open')) &&
+      (!details || element === details || !!element.closest('summary')) &&
+      element.getClientRects().length > 0;
+  };
+  const reveal = (element, quick = false) => {
+    if (!pendingReveals.delete(element)) return;
+    if (quick) element.classList.add('reveal-catchup');
+    element.classList.add('visible');
+    revealObserver?.unobserve(element);
   };
   const updateReveals = () => {
     revealFrame = 0;
-    const scroll = window.scrollY || document.documentElement.scrollTop || 0;
-    const height = window.innerHeight;
-    const states = revealElements.map(element => {
-      const collapse = element.closest('.gallery-collapse');
-      const details = element.closest('details:not([open])');
-      const available = element.getClientRects().length > 0 &&
-        (!collapse || collapse.classList.contains('open')) &&
-        (!details || element === details || !!element.closest('summary'));
-      if (!available) return [element, false];
-      if (reducedMotion.matches) return [element, true];
-      const top = layoutTop(element) - scroll;
-      let bottom = top + element.offsetHeight;
-      if (collapse) {
-        const clip = collapse.getBoundingClientRect();
-        if (top >= clip.bottom || bottom <= clip.top) return [element, false];
-        bottom = Math.min(bottom, clip.bottom);
+    if (!pendingReveals.size) return;
+    const h = window.innerHeight;
+    const now = performance.now(), scroll = window.scrollY;
+    const elapsed = Math.max(16, now - previousTime);
+    const speed = elapsed < 180 ? Math.abs(scroll - previousScroll) / elapsed : 0;
+    previousScroll = scroll; previousTime = now;
+    // Allow extra lead time for a fast swipe, without eagerly revealing the entire page.
+    const lead = Math.min(h * 1.05, Math.max(180, h * .38, speed * 230));
+    const ready = [];
+    for (const element of pendingReveals) {
+      if (!isAvailable(element)) continue;
+      const rect = element.getBoundingClientRect();
+      const hero = !!element.closest('.hero');
+      const limit = hero ? h * .88 : h + lead;
+      if (reducedMotion.matches || rect.top <= limit) {
+        // If a fast swipe already carried the content well into view, omit the stagger.
+        const quick = !hero && rect.top < h * .66;
+        ready.push([element, quick]);
       }
-      const wasVisible = element.classList.contains('visible');
-      const visible = wasVisible
-        ? top < height * .98 && bottom > -24
-        : top < height * .88 && bottom > 12;
-      return [element, visible];
-    });
-    states.forEach(([element, visible]) => element.classList.toggle('visible', visible));
+    }
+    // Batch geometry reads before any class changes.
+    for (const [element, quick] of ready) reveal(element, quick);
   };
   const queueReveals = () => {
-    if (!revealFrame) revealFrame = requestAnimationFrame(updateReveals);
+    if (pendingReveals.size && !revealFrame) revealFrame = requestAnimationFrame(updateReveals);
   };
+  const observeReveals = () => {
+    revealObserver?.disconnect();
+    if (!('IntersectionObserver' in window) || !pendingReveals.size) return;
+    const margin = Math.ceil(Math.max(180, window.innerHeight * .38));
+    revealObserver = new IntersectionObserver(() => queueReveals(), {
+      root: null, rootMargin: margin + 'px 0px ' + margin + 'px 0px', threshold: 0
+    });
+    for (const element of pendingReveals) revealObserver.observe(element);
+  };
+  // IntersectionObserver gives early notice; rAF scroll fallback catches momentum swipes.
   window.addEventListener('scroll', queueReveals, {passive:true});
-  window.addEventListener('resize', queueReveals, {passive:true});
+  window.addEventListener('resize', () => { observeReveals(); queueReveals(); }, {passive:true});
   window.addEventListener('load', queueReveals);
   window.addEventListener('pageshow', queueReveals);
   document.addEventListener('toggle', queueReveals, true);
-  document.addEventListener('transitionend', queueReveals, true);
+  document.addEventListener('transitionend', event => {
+    if (event.target.classList?.contains('gallery-collapse')) queueReveals();
+  }, true);
   reducedMotion.addEventListener?.('change', queueReveals);
   if ('ResizeObserver' in window) {
     const revealResize = new ResizeObserver(queueReveals);
     document.querySelectorAll('main > section, #contact, .gallery-collapse, .previous-releases').forEach(el => revealResize.observe(el));
   }
   document.fonts?.ready.then(queueReveals);
+  observeReveals();
   queueReveals();
 
   // Switch from pre-save to the Spotify release on 23 October (Europe/Berlin).
