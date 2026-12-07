@@ -12,12 +12,99 @@
 @media(max-width:850px){.wrap{width:calc(100% - 44px)}.hero{min-height:clamp(500px,110vw,740px)}.title{font-size:15.5vw;padding-top:36px}.hero-photo{inset:12% 0 0;background-position:center}.epk-tag{top:25%;left:5%}.cut-left{height:59%;left:-17%;bottom:-4%}.cut-right{height:56%;right:-5%;bottom:-3%}.hero-info{bottom:8%;max-width:62%;left:52%}.hero-star{top:36%;left:8%}.hero-bolt{top:32%;right:12%}.hero-scribble{bottom:6%;right:21%}.music{padding:45px 0}.music-inner{grid-template-columns:1fr 1fr;gap:28px 20px}.music h2{font-size:clamp(44px,9vw,70px)}.record-wrap{grid-column:2;grid-row:1;width:88%;max-width:245px}.deck{grid-column:1/-1;border-top:1px solid #777;padding-top:24px}.deck-status{min-height:0}.controls{margin-top:10px}.label{font-size:clamp(11px,3.5vw,22px)}.live{padding:85px 0 105px;min-height:500px}.live-photo{width:85%;height:68%;right:-20%;top:14%}.live h2{font-size:clamp(75px,18vw,135px);margin-bottom:28px}.shows{width:100%}.shows li{padding:8px 10px;gap:6px 12px}.shows span{font-size:clamp(19px,4.6vw,35px)}.shows time{font-size:12px}.live-star{width:70px;right:7%;bottom:7%}.press{padding:40px 0 80px}.press h2{margin-bottom:30px}.press-layout{grid-template-columns:1fr;gap:35px}.downloads a{font-size:25px}.booking{padding:20px 0 70px}.booking-arrow{width:60px;right:3%;top:6%}.press-mark{width:75px;top:4%}.video{width:calc(100% - 44px);margin-bottom:50px}}
 @media(max-width:420px){.wrap{width:calc(100% - 32px)}.nav{font-size:12px;padding:17px 0}.nav nav{gap:13px}.nav .home{font-size:15px}.hero{min-height:510px}.title{font-size:15vw}.hero-info strong{font-size:22px}.hero-info p{font-size:11px}.cut-left{left:-22%;height:57%}.cut-right{right:-13%;height:52%}.tracklist button{font-size:16px;gap:5px}.tracklist small{font-size:10px}.music-inner{gap:25px 10px}.music h2{font-size:43px}.record-wrap{width:91%}.shows li{max-width:100%}.press-mark{right:7%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cut,.record{animation:none}}@media print{body{background:#fff;color:#000}.hero{min-height:0;padding:10px 0}.hero-photo,.cut,.doodle,.record-wrap,.nav,.controls,.spotify-slot,.progress,footer,.hero:after{display:none!important}.title{font-size:55px;transform:none;color:#000;text-shadow:none}.hero-info,.epk-tag{position:static;transform:none;max-width:none;text-shadow:none;color:#000;background:none;margin:10px auto}.wrap{width:100%}.music,.live,.press,.booking{padding:20px 0;min-height:0}.music-inner,.press-layout{display:block}.music h2,.live h2,.press h2,.booking h2{font-size:32px;color:#000;transform:none}.live-photo{display:none}.shows li{background:none!important;color:#000;transform:none!important;padding:4px 0;margin:0!important}.bio-block{padding-top:20px}}
+
+/* POLARØID identity — real band artwork, photocopy typography, restrained red ink. */
+@media screen {
+:root{--black:#090909;--ink:#eeedeb;--red:#b5222a;--gray:#a7a5a3}
+body{font-size:16px;letter-spacing:.015em}
+.nav{font-size:12px;letter-spacing:.08em}
+.nav .home{font-family:Tour,'Courier New',monospace;font-size:15px}
+.hero{min-height:clamp(650px,70vw,900px)}
+.hero-photo{inset:9% 0 0;background-position:center 53%;opacity:.48;filter:grayscale(1) contrast(1.12);clip-path:none}
+.hero:after{background:linear-gradient(180deg,#090909 0%,#09090966 20%,transparent 44%,#09090933 70%,#090909 100%)}
+.title{width:min(79%,1020px);padding-top:clamp(58px,8vw,116px);margin:0 auto;transform:rotate(-2deg);filter:none;text-shadow:none;white-space:normal;line-height:1}
+.title img{display:block;width:100%;height:auto;filter:brightness(0) invert(1);opacity:.96}
+.epk-tag{top: auto;bottom:15%;left:clamp(30px,8vw,120px);background:none;color:var(--ink);padding:0;clip-path:none;transform:rotate(-2deg);font:400 12px/1.4 var(--mono);letter-spacing:.13em;border-bottom:1px solid var(--red)}
+.cut-left{height:65%;left:-1%;bottom:-10%;opacity:.9;filter:grayscale(1) contrast(1.2)}
+.cut-right{height:59%;right:3%;bottom:-6%;opacity:.9;filter:grayscale(1) contrast(1.16)}
+.hero-info{left:auto;right:13%;bottom:8%;transform:rotate(-1.5deg);max-width:45%;text-align:right}
+.hero-info strong{font:400 clamp(18px,2.4vw,36px)/1.14 var(--mono);letter-spacing:-.035em;text-transform:uppercase}
+.hero-info p{font-size:clamp(11px,1.2vw,15px);line-height:1.55;margin-top:12px;color:#dedddd}
+.doodle path,.doodle ellipse{stroke-width:3.2}
+.hero-star{width:clamp(48px,7vw,100px);left:9%;top:40%;transform:rotate(-17deg)}
+.hero-bolt,.live-star{display:none}
+.hero-scribble{width:100px;right:10%;bottom:4%;transform:rotate(-7deg);opacity:.85}
+.music{border-top:1px solid #6d2025;border-bottom:1px solid #303030;padding:80px 0 86px;background:#0d0b0b}
+.music h2,.press h2,.booking h2,.live h2{font:400 clamp(42px,6.6vw,92px)/1 var(--mono);letter-spacing:-.065em;filter:none;color:var(--ink);transform:rotate(-1.5deg);text-transform:uppercase}
+.music h2{margin-bottom:28px}
+.tracklist button{font-size:clamp(15px,1.7vw,21px);text-transform:none;gap:12px}
+.tracklist button[aria-pressed=true]{color:var(--ink);text-decoration-color:var(--red)}
+.tracklist button[aria-pressed=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.label{background:#a91e25;border:2px solid #090909}
+.label span{width:82%;display:block;transform:translateY(-28%);}
+.label img{width:100%;filter:brightness(0);opacity:.9}
+.deck-title{font:400 clamp(26px,3.8vw,50px)/1.05 var(--mono);letter-spacing:-.055em;text-transform:uppercase}
+.controls .play{color:#e23c42}
+.live{min-height:650px;padding:clamp(100px,13vw,200px) 0}
+.live-photo{right:-5%;width:61%;opacity:.55;transform:rotate(3deg);filter:grayscale(1) contrast(1.16);clip-path:polygon(2% 0,100% 1%,98% 95%,2% 100%,0 60%)}
+.live h2{font-size:clamp(55px,10vw,145px);margin-bottom:42px}
+.shows{width:min(680px,85%);max-width:100%}
+.shows li,.shows li:nth-child(n){display:grid;grid-template-columns:9ch minmax(0,1fr);align-items:baseline;gap:10px 24px;width:100%;background:none;color:var(--ink);padding:11px 0;border-bottom:1px solid #ffffff27;clip-path:none;transform:none;margin:0;text-shadow:1px 2px 6px #090909}
+.shows li:nth-child(2){border-bottom-color:#b5222a}
+.shows time{font-size:clamp(12px,1.45vw,18px);color:#ddd}
+.shows span{font:400 clamp(18px,2.7vw,36px)/1.18 var(--mono);letter-spacing:-.035em}
+.live .small-link{font-size:13px;color:#ddd}
+.press{padding-top:110px}
+.press-mark{width:75px;right:9%;top:10%;opacity:.8}
+.downloads a{font-size:clamp(18px,2.4vw,29px)}
+.downloads small{color:#de6469}
+.booking h2{color:var(--ink)}
+.booking-arrow{width:90px;opacity:.8}
+.booking p{font-size:clamp(19px,3vw,40px)}
+@media(max-width:850px){
+.hero{min-height:clamp(510px,105vw,720px)}
+.title{width:88%;padding-top:64px}
+.hero-photo{inset:10% 0 0}
+.cut-left{height:56%;left:-16%;bottom:-5%}
+.cut-right{height:51%;right:-6%;bottom:-3%}
+.hero-info{right:7%;bottom:9%;max-width:57%}
+.epk-tag{bottom:9%;left:5%;font-size:10px}
+.hero-star{top:40%;left:7%}
+.hero-scribble{right:6%;bottom:3%;width:65px}
+.music{padding:52px 0}
+.music h2{font-size:clamp(35px,8vw,65px)}
+.live{min-height:510px;padding:92px 0 110px}
+.live-photo{width:87%;right:-23%;height:72%;opacity:.43}
+.live h2{font-size:clamp(55px,13vw,100px)}
+.shows{width:100%}
+.shows li,.shows li:nth-child(n){gap:10px 12px;grid-template-columns:9ch minmax(0,1fr)}
+.shows span{font-size:clamp(17px,4.2vw,28px)}
+.press{padding-top:45px}
+.press-mark{right:5%;top:4%}
+}
+@media(max-width:420px){
+.title{width:92%;padding-top:59px}
+.hero{min-height:490px}
+.hero-info{max-width:64%;right:5%;bottom:10%}
+.hero-info strong{font-size:18px}
+.hero-info p{font-size:10px}
+.epk-tag{bottom:5%;font-size:9px}
+.cut-left{height:52%;left:-21%}
+.cut-right{height:46%;right:-13%}
+.hero-scribble{display:none}
+.music h2{font-size:35px}
+.tracklist button{font-size:15px;gap:5px}
+.shows time{font-size:11px}
+}
+}
+@media print{.title img{max-width:420px;margin:auto;filter:brightness(0)}.label img{display:none}}
+
 </style></head>
 <body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".17" numOctaves="3" seed="12" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <header class="wrap nav"><a class="home" href="/">← HOME</a><nav aria-label="EPK navigation"><a href="#music">MUSIC</a><a href="#live-references">LIVE</a><a href="#press">PRESS</a><a href="#booking">BOOKING</a></nav></header>
-<main><section class="hero" aria-labelledby="name"><div class="hero-photo" aria-hidden="true"></div><h1 id="name" class="title" aria-label="POLARØID"><span aria-hidden="true">P</span><span aria-hidden="true">O</span><span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span><span aria-hidden="true">Ø</span><span aria-hidden="true">I</span><span aria-hidden="true">D</span></h1><p class="epk-tag">ELECTRONIC PRESS KIT</p><svg class="cut cut-left" viewBox="305 260 430 826" aria-hidden="true"><defs><clipPath id="cut-guitar"><path d="M398 345 L402 305 422 282 456 276 489 294 505 318 507 348 497 386 480 407 520 414 547 434 572 490 568 512 596 487 638 452 668 435 697 422 713 441 699 467 671 483 627 515 623 541 605 556 578 556 555 569 568 662 578 798 564 818 557 857 543 903 539 927 564 952 564 978 536 987 491 965 482 949 484 917 500 858 506 819 455 819 447 863 430 922 427 967 430 993 414 1041 382 1057 365 1038 365 1010 379 965 374 928 377 818 364 786 362 721 344 695 334 664 335 637 347 617 370 602 343 583 329 557 332 533 341 508 351 469 367 443 392 429 426 411 430 394 416 380 Z"/></clipPath></defs><path d="M398 345 L402 305 422 282 456 276 489 294 505 318 507 348 497 386 480 407 520 414 547 434 572 490 568 512 596 487 638 452 668 435 697 422 713 441 699 467 671 483 627 515 623 541 605 556 578 556 555 569 568 662 578 798 564 818 557 857 543 903 539 927 564 952 564 978 536 987 491 965 482 949 484 917 500 858 506 819 455 819 447 863 430 922 427 967 430 993 414 1041 382 1057 365 1038 365 1010 379 965 374 928 377 818 364 786 362 721 344 695 334 664 335 637 347 617 370 602 343 583 329 557 332 533 341 508 351 469 367 443 392 429 426 411 430 394 416 380 Z" fill="#ddd" stroke="#ddd" stroke-width="9" stroke-linejoin="round"/><image href="/assets/images/epk-live-bw.png" width="1448" height="1086" clip-path="url(#cut-guitar)"/></svg><svg class="cut cut-right" viewBox="1080 290 245 660" aria-hidden="true"><defs><clipPath id="cut-vocal"><path d="M1160 354 L1172 325 1198 309 1225 308 1246 322 1256 345 1259 355 1272 354 1282 368 1304 375 1317 386 1313 398 1278 386 1273 406 1270 447 1272 475 1261 495 1275 542 1281 584 1267 598 1262 660 1251 724 1241 782 1230 838 1219 893 1180 910 1144 898 1135 853 1137 785 1129 712 1127 646 1115 589 1116 550 1126 515 1130 481 1127 456 1138 429 1145 400 1156 378 Z"/></clipPath></defs><path d="M1160 354 L1172 325 1198 309 1225 308 1246 322 1256 345 1259 355 1272 354 1282 368 1304 375 1317 386 1313 398 1278 386 1273 406 1270 447 1272 475 1261 495 1275 542 1281 584 1267 598 1262 660 1251 724 1241 782 1230 838 1219 893 1180 910 1144 898 1135 853 1137 785 1129 712 1127 646 1115 589 1116 550 1126 515 1130 481 1127 456 1138 429 1145 400 1156 378 Z" fill="#ddd" stroke="#ddd" stroke-width="7" stroke-linejoin="round"/><image href="/assets/images/epk-live-bw.png" width="1448" height="1086" clip-path="url(#cut-vocal)"/></svg><svg class="doodle hero-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 60 39 94 32 68 56 85 91 50 72 17 95 27 59 3 39 40 38 50 4 M16 83 21 68"/></svg><svg class="doodle hero-bolt" viewBox="0 0 80 110" aria-hidden="true"><path d="M48 4 9 61 39 58 26 104 73 43 43 47 48 4 M6 20 2 38"/></svg><svg class="doodle hero-scribble" viewBox="0 0 150 45" aria-hidden="true"><path d="M5 18 Q75 0 145 9 M17 33 Q84 15 135 24"/></svg><div class="hero-info"><strong>Alternative Rock<br>Grunge / Nu-Metal</strong><p>Nordfriesland, Germany<br>5-piece band · 60 min set</p></div></section>
-<section class="music" id="music" aria-labelledby="music-title"><div class="wrap music-inner"><div><h2 id="music-title">Music.</h2><ul class="tracklist"><li><button data-track="0" aria-pressed="true">Victim <small>Single</small></button></li><li><button data-track="1" aria-pressed="false">The Pulse <small>Preview</small></button></li><li><button data-track="2" aria-pressed="false">Free My Mind <small>Demo</small></button></li></ul></div><div class="record-wrap" aria-hidden="true"><div class="record" id="record"><div class="label"><span>POLARØID</span></div></div><div class="record-arm"></div></div><div class="deck"><h3 id="track-title" class="deck-title">Victim</h3><p class="deck-status" id="player-status" role="status">Released 23 October 2026</p><div class="controls"><button id="prev" aria-label="Previous song">|◀</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next song">▶|</button></div><input id="seek" class="progress" type="range" min="0" max="1000" value="0" aria-label="Song position" disabled><div class="time" id="time">0:00 / 0:00</div><div id="spotify-slot" class="spotify-slot" hidden></div><audio id="audio" preload="none" hidden></audio><a id="track-link" class="external" href="https://open.spotify.com/album/3SLmQufMSxjzizWsha42lw" target="_blank" rel="noopener noreferrer">Spotify ↗</a></div></div></section>
-<section class="live" id="live-references"><img class="live-photo" src="/assets/images/epk-live-color.webp" alt="POLARØID on stage" loading="lazy" decoding="async" width="1448" height="1086"><div class="wrap"><h2>Live.</h2><ul class="shows"><li><time datetime="2026-11-27">27.11.26</time><span>Hausmusikabend, Niebüll</span></li><li><time datetime="2026-08-09">09.08.26</time><span>Skandalös Festival</span></li><li><time datetime="2026-06-27">27.06.26</time><span>Stadthalle Niebüll</span></li></ul><a href="/live-archive" class="small-link">All shows ↗</a></div><svg class="doodle live-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 6 62 37 96 39 70 61 77 94 47 76 16 93 23 59 2 36 36 36 Z M35 18 31 5"/></svg></section>
+<main><section class="hero" aria-labelledby="name"><div class="hero-photo" aria-hidden="true"></div><h1 id="name" class="title" aria-label="POLARØID"><img src="/assets/epk/polaroid-logo.svg" alt="" fetchpriority="high"></h1><p class="epk-tag">EPK / 2026</p><svg class="cut cut-left" viewBox="305 260 430 826" aria-hidden="true"><defs><clipPath id="cut-guitar"><path d="M398 345 L402 305 422 282 456 276 489 294 505 318 507 348 497 386 480 407 520 414 547 434 572 490 568 512 596 487 638 452 668 435 697 422 713 441 699 467 671 483 627 515 623 541 605 556 578 556 555 569 568 662 578 798 564 818 557 857 543 903 539 927 564 952 564 978 536 987 491 965 482 949 484 917 500 858 506 819 455 819 447 863 430 922 427 967 430 993 414 1041 382 1057 365 1038 365 1010 379 965 374 928 377 818 364 786 362 721 344 695 334 664 335 637 347 617 370 602 343 583 329 557 332 533 341 508 351 469 367 443 392 429 426 411 430 394 416 380 Z"/></clipPath></defs><path d="M398 345 L402 305 422 282 456 276 489 294 505 318 507 348 497 386 480 407 520 414 547 434 572 490 568 512 596 487 638 452 668 435 697 422 713 441 699 467 671 483 627 515 623 541 605 556 578 556 555 569 568 662 578 798 564 818 557 857 543 903 539 927 564 952 564 978 536 987 491 965 482 949 484 917 500 858 506 819 455 819 447 863 430 922 427 967 430 993 414 1041 382 1057 365 1038 365 1010 379 965 374 928 377 818 364 786 362 721 344 695 334 664 335 637 347 617 370 602 343 583 329 557 332 533 341 508 351 469 367 443 392 429 426 411 430 394 416 380 Z" fill="#ddd" stroke="#ddd" stroke-width="9" stroke-linejoin="round"/><image href="/assets/images/epk-live-bw.png" width="1448" height="1086" clip-path="url(#cut-guitar)"/></svg><svg class="cut cut-right" viewBox="1080 290 245 660" aria-hidden="true"><defs><clipPath id="cut-vocal"><path d="M1160 354 L1172 325 1198 309 1225 308 1246 322 1256 345 1259 355 1272 354 1282 368 1304 375 1317 386 1313 398 1278 386 1273 406 1270 447 1272 475 1261 495 1275 542 1281 584 1267 598 1262 660 1251 724 1241 782 1230 838 1219 893 1180 910 1144 898 1135 853 1137 785 1129 712 1127 646 1115 589 1116 550 1126 515 1130 481 1127 456 1138 429 1145 400 1156 378 Z"/></clipPath></defs><path d="M1160 354 L1172 325 1198 309 1225 308 1246 322 1256 345 1259 355 1272 354 1282 368 1304 375 1317 386 1313 398 1278 386 1273 406 1270 447 1272 475 1261 495 1275 542 1281 584 1267 598 1262 660 1251 724 1241 782 1230 838 1219 893 1180 910 1144 898 1135 853 1137 785 1129 712 1127 646 1115 589 1116 550 1126 515 1130 481 1127 456 1138 429 1145 400 1156 378 Z" fill="#ddd" stroke="#ddd" stroke-width="7" stroke-linejoin="round"/><image href="/assets/images/epk-live-bw.png" width="1448" height="1086" clip-path="url(#cut-vocal)"/></svg><svg class="doodle hero-star" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="49" cy="50" rx="32" ry="38" transform="rotate(-11 49 50)"/><path d="M17 85 81 13 M12 88 23 84 M75 15 85 8"/></svg><svg class="doodle hero-scribble" viewBox="0 0 150 45" aria-hidden="true"><path d="M5 18 Q75 0 145 9 M17 33 Q84 15 135 24"/></svg><div class="hero-info"><strong>Alternative Rock<br>Grunge / Nu-Metal</strong><p>Nordfriesland, Germany<br>5-piece band · 60 min set</p></div></section>
+<section class="music" id="music" aria-labelledby="music-title"><div class="wrap music-inner"><div><h2 id="music-title">Music.</h2><ul class="tracklist"><li><button data-track="0" aria-pressed="true">Victim <small>Single</small></button></li><li><button data-track="1" aria-pressed="false">The Pulse <small>Preview</small></button></li><li><button data-track="2" aria-pressed="false">Free My Mind <small>Demo</small></button></li></ul></div><div class="record-wrap" aria-hidden="true"><div class="record" id="record"><div class="label"><span><img src="/assets/epk/polaroid-logo.svg" alt=""></span></div></div><div class="record-arm"></div></div><div class="deck"><h3 id="track-title" class="deck-title">Victim</h3><p class="deck-status" id="player-status" role="status">Released 23 October 2026</p><div class="controls"><button id="prev" aria-label="Previous song">|◀</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next song">▶|</button></div><input id="seek" class="progress" type="range" min="0" max="1000" value="0" aria-label="Song position" disabled><div class="time" id="time">0:00 / 0:00</div><div id="spotify-slot" class="spotify-slot" hidden></div><audio id="audio" preload="none" hidden></audio><a id="track-link" class="external" href="https://open.spotify.com/album/3SLmQufMSxjzizWsha42lw" target="_blank" rel="noopener noreferrer">Spotify ↗</a></div></div></section>
+<section class="live" id="live-references"><img class="live-photo" src="/assets/images/epk-live-color.webp" alt="POLARØID on stage" loading="lazy" decoding="async" width="1448" height="1086"><div class="wrap"><h2>Live.</h2><ul class="shows"><li><time datetime="2026-11-27">27.11.26</time><span>Hausmusikabend, Niebüll</span></li><li><time datetime="2026-08-09">09.08.26</time><span>Skandalös Festival</span></li><li><time datetime="2026-06-27">27.06.26</time><span>Stadthalle Niebüll</span></li></ul><a href="/live-archive" class="small-link">All shows ↗</a></div></section>
 <section class="video" id="live-video" hidden><h2>Live session.</h2><video controls playsinline preload="none" aria-label="POLARØID live session"></video></section>
 <div class="wrap"><section class="press" id="press" aria-labelledby="press-title">
 <h2 id="press-title">Press.</h2><svg class="doodle press-mark" viewBox="0 0 110 75" aria-hidden="true"><path d="M8 54 Q48 4 103 21 M65 4 103 21 86 55 M6 69 37 54"/></svg>
