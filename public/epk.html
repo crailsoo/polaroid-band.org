@@ -3045,7 +3045,12 @@ body.epk-page main>section{padding-bottom:clamp(48px,7vw,72px)!important}
 .epk-page .epk-bio-controls button,.epk-page .epk-track button,.epk-page .epk-email button{font-size:.88em}
 .epk-page .epk-photo-grid img{filter:none;box-shadow:none;border:0}
 .epk-page .epk-photo-download{color:var(--ink);cursor:pointer;text-decoration:none}
-.epk-page .epk-photo-download .epk-photo-action{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9em;line-height:1.4}
+.epk-page .epk-photo-action{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;min-height:44px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9em;line-height:1.4}
+.epk-page .epk-photo-formats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.epk-page .epk-photo-formats a,.epk-page .epk-photo-formats button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.epk-page .epk-photo-formats button:disabled{opacity:.5;cursor:default}
+.epk-page .epk-photo-grid{gap:0}
+.epk-page .epk-photo-status{font-size:.85em;color:var(--muted);margin:6px 0 0}
 .epk-page .epk-photo-action-label{color:var(--muted)}
 .epk-page .epk-photo-action-cta{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .epk-page .epk-photo-download:hover .epk-photo-action-cta,.epk-page .epk-photo-download:focus-visible .epk-photo-action-cta{text-decoration-thickness:2px}
@@ -3141,7 +3146,7 @@ body.epk-page main>section{padding-bottom:clamp(48px,7vw,72px)!important}
 <a class="epk-link" id="rider-request" href="mailto:polaroidband7@gmail.com?subject=Technical%20rider%20request"><span>TECHNICAL RIDER</span><small>REQUEST ↗</small></a><a class="epk-link" href="/assets/epk/technical-rider.pdf" download hidden data-media="/assets/epk/technical-rider.pdf" data-kind="pdf"><span>TECHNICAL RIDER</span><small>PDF ↓</small></a><a class="epk-link" href="/assets/epk/stageplot-patch.pdf" download hidden data-media="/assets/epk/stageplot-patch.pdf" data-kind="pdf"><span>STAGE PLOT / PATCH</span><small>PDF ↓</small></a>
 <a class="epk-link" href="/assets/images/D198A94B-F253-4D33-A3A6-31EF02BB9DEC.png" download="POLAROID-live-photo.png"><span>LIVE PHOTO</span><small>PNG ↓</small></a><a class="epk-link" id="logo-download" href="/assets/epk/polaroid-logo.svg" download="POLAROID-logo.svg"><span>LOGO</span><small>SVG ↓</small></a><a class="epk-link" href="/assets/epk/press-photos.zip" download hidden data-media="/assets/epk/press-photos.zip" data-kind="zip"><span>PRESS PHOTOS / LOGO</span><small>ZIP ↓</small></a>
 </div>
-<div class="epk-photo-grid"><a class="epk-photo-download" href="/assets/images/epk-live-color.webp" download="POLAROID-band-photo.webp" aria-label="Download POLARØID color band photo (WebP)"><img src="/assets/images/epk-live-color.webp" alt="POLARØID live at Skandalös Festival" width="1448" height="1086" loading="lazy" decoding="async"><span class="epk-photo-action"><span class="epk-photo-action-label">BAND PHOTO · WEBP</span><span class="epk-photo-action-cta">DOWNLOAD PHOTO <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span></span></a></div>
+<div class="epk-photo-grid"><a class="epk-photo-download" href="/assets/images/epk-live-color.webp" download="POLAROID-band-photo.webp" aria-label="Download POLARØID color band photo (WebP)"><img id="epk-color-photo" src="/assets/images/epk-live-color.webp" alt="POLARØID live at Skandalös Festival" width="1448" height="1086" loading="eager" decoding="async"></a><div class="epk-photo-action"><span class="epk-photo-action-label">DOWNLOAD PHOTO</span><span class="epk-photo-formats"><button id="epk-jpeg-download" type="button" disabled aria-label="Download band photo as JPEG">JPEG ↓</button><a href="/assets/images/epk-live-color.webp" download="POLAROID-band-photo.webp" aria-label="Download band photo as WebP">WEBP ↓</a></span></div><p id="epk-photo-status" class="epk-photo-status" role="status" hidden></p></div>
 </div></section>
 <section id="booking"><div class="container"><h2 class="section-title">Booking.</h2><div class="contact-card"><div class="contact-row"><span>Contact</span><strong>Til Samuelsen</strong></div><div class="contact-row"><span>Phone</span><a href="tel:+4917643417719">+49 176 43417719</a></div><div class="contact-row"><span>Email</span><div class="epk-email"><a id="booking-email" href="mailto:polaroidband7@gmail.com">polaroidband7@gmail.com</a><button type="button" id="copy-email" aria-label="Copy booking email">COPY</button><span id="copy-status" class="epk-sr" role="status"></span></div></div></div></div></section>
 </main><footer>
@@ -3185,6 +3190,27 @@ body.epk-page main>section{padding-bottom:clamp(48px,7vw,72px)!important}
 </footer>
 <script>
 (()=>{const $=id=>document.getElementById(id);
+const colorPhoto=$('epk-color-photo'),jpegDownload=$('epk-jpeg-download'),photoStatus=$('epk-photo-status');
+function enableJpeg(){jpegDownload.disabled=!colorPhoto.naturalWidth;}
+colorPhoto.addEventListener('load',enableJpeg);
+colorPhoto.addEventListener('error',()=>{photoStatus.textContent='Photo unavailable.';photoStatus.hidden=false;});
+enableJpeg();
+let jpegData;
+jpegDownload.addEventListener('click',()=>{
+  try{
+    if(!jpegData){
+      const canvas=document.createElement('canvas');
+      canvas.width=colorPhoto.naturalWidth;canvas.height=colorPhoto.naturalHeight;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(colorPhoto,0,0);
+      jpegData=canvas.toDataURL('image/jpeg',.97);
+      if(!jpegData.startsWith('data:image/jpeg;')){jpegData=null;throw Error('JPEG encoding unavailable');}
+    }
+    const a=document.createElement('a');a.href=jpegData;a.download='POLAROID-band-photo.jpg';document.body.appendChild(a);a.click();a.remove();
+    photoStatus.hidden=true;
+  }catch{photoStatus.textContent='JPEG download unavailable. Please use WebP.';photoStatus.hidden=false;}
+});
+
 const menu=$('mobileMenu'),toggle=$('menuToggle');function setMenu(open){menu.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));}toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 const imprint=$('imprintToggle'),panel=$('imprintPanel');imprint.addEventListener('click',()=>{const open=panel.classList.toggle('open');imprint.setAttribute('aria-expanded',String(open));panel.setAttribute('aria-hidden',String(!open));if(open)setTimeout(()=>panel.scrollIntoView({block:'nearest'}),50);});
 
